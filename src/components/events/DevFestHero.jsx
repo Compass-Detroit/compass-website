@@ -16,6 +16,7 @@ import {
   DEVFEST_TALKS,
   DEVFEST_TRACK_LIST,
 } from '@/data/2026/devfestProgram'
+import { BHM_2027, bhm2027CalendarUrl } from '@/data/2027/bhmSummit'
 import styles from './DevFestHero.module.css'
 
 const KICKOFF = new Date(DEVFEST_2026.startsAt).getTime()
@@ -176,6 +177,23 @@ export default function DevFestHero() {
     { value: String(DEVFEST_PROGRAM_STATS.tracks), label: 'Tracks' },
   ]
   const phase = eventPhase(useNow())
+  // Once DevFest wraps, the ticket CTAs point at the next flagship event
+  const isOver = phase.phase === 'over'
+  const tickets = isOver
+    ? {
+        url: BHM_2027.rsvpUrl,
+        label: 'Get BHM Summit tickets',
+        stamp: 'Get tickets ✦ Feb 27 ✦ BHM Summit ✦',
+        srLabel: `Get ${BHM_2027.shortName} tickets`,
+        calendarUrl: bhm2027CalendarUrl,
+      }
+    : {
+        url: DEVFEST_2026.registerUrl,
+        label: 'Get tickets',
+        stamp: 'Get tickets ✦ Nov 13–14 ✦ Greektown ✦',
+        srLabel: 'Get Michigan DevFest tickets',
+        calendarUrl: devfestCalendarUrl,
+      }
 
   return (
     <section
@@ -224,23 +242,43 @@ export default function DevFestHero() {
             across {DEVFEST_PROGRAM_STATS.tracks} tracks: {DEVFEST_TRACK_LIST}.
           </p>
 
+          {isOver && (
+            <p className={styles.upNext}>
+              Up next: <strong>{BHM_2027.name}</strong> · {BHM_2027.dateLabel} ·{' '}
+              {BHM_2027.venue}
+            </p>
+          )}
+
           <div className={styles.ctas}>
             <a
-              href={DEVFEST_2026.registerUrl}
+              href={tickets.url}
               target="_blank"
               rel="noopener noreferrer"
               className={`group ${styles.ctaPrimary}`}
             >
-              Get tickets
+              {tickets.label}
               <span className="inline-block transition-transform group-hover:translate-x-0.5">
                 <ArrowRightIcon />
               </span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <Link to={DEVFEST_2026.programPath} className={styles.ctaSecondary}>
-              See the lineup
-            </Link>
+            {isOver ? (
+              <Link
+                to="/events/previous?type=devfest#devfest-recap"
+                className={styles.ctaSecondary}
+              >
+                See DevFest photos
+              </Link>
+            ) : (
+              <Link
+                to={DEVFEST_2026.programPath}
+                className={styles.ctaSecondary}
+              >
+                See the lineup
+              </Link>
+            )}
             <a
-              href={devfestCalendarUrl}
+              href={tickets.calendarUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.ctaGhost}
@@ -299,7 +337,7 @@ export default function DevFestHero() {
               />
             </button>
             <a
-              href={DEVFEST_2026.registerUrl}
+              href={tickets.url}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.stamp}
@@ -316,15 +354,13 @@ export default function DevFestHero() {
                   />
                 </defs>
                 <text>
-                  <textPath href="#df-stamp-path">
-                    Get tickets ✦ Nov 13–14 ✦ Greektown ✦
-                  </textPath>
+                  <textPath href="#df-stamp-path">{tickets.stamp}</textPath>
                 </text>
               </svg>
               <span className={styles.stampCore}>
                 <ArrowRightIcon size={22} />
               </span>
-              <span className="sr-only">Get Michigan DevFest tickets</span>
+              <span className="sr-only">{tickets.srLabel}</span>
             </a>
           </div>
           <p className={styles.flyerHint}>Tap the flyer to view full size</p>

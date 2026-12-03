@@ -695,7 +695,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-24 bg-gradient-to-t from-black to-transparent" />
       </section>
 
-      {/* Event Spotlight — DevFest 2026 sign-up & LHM recap, right after the heroes */}
+      {/* Event Spotlight — DevFest 2026 recap & BHM 2027 up next, right after the heroes */}
       <EventSpotlightSection />
 
       {/* Welcome Banner for newcomers */}
