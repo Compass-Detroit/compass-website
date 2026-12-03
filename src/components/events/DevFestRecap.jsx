@@ -1,25 +1,64 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import PropTypes from 'prop-types'
 import { FaCamera, FaLinkedin } from 'react-icons/fa6'
 import { DEVFEST_2026 } from '@/data/2026/devfest'
 import { DEVFEST_PROGRAM_STATS } from '@/data/2026/devfestProgram'
 import {
-  DEVFEST_CONFERENCE_PHOTOS,
-  DEVFEST_DAYS,
-  DEVFEST_HACKATHON_PHOTOS,
+  DEVFEST_PHOTO_COUNT,
+  DEVFEST_PHOTO_SECTIONS,
   DEVFEST_PHOTOGRAPHER,
 } from '@/data/2026/devfestGallery'
 import PhotoGallery from '@/components/events/PhotoGallery'
 
-const DAYS = [
-  { ...DEVFEST_DAYS.hackathon, photos: DEVFEST_HACKATHON_PHOTOS },
-  { ...DEVFEST_DAYS.conference, photos: DEVFEST_CONFERENCE_PHOTOS },
-]
+// Big sections open on a first screenful; the rest is one click away
+const PREVIEW_COUNT = 12
+
+function PhotoSection({ section, dayTitle }) {
+  const [expanded, setExpanded] = useState(false)
+  const { photos } = section
+  const hidden = photos.length - PREVIEW_COUNT
+  const shown =
+    expanded || hidden <= 0 ? photos : photos.slice(0, PREVIEW_COUNT)
+
+  return (
+    <div className="mb-10">
+      <h4 className="mb-4 flex items-baseline gap-2 text-lg font-bold text-theme-primary">
+        {section.title}
+        <span className="text-sm font-semibold text-gray-400">
+          {photos.length} photos
+        </span>
+      </h4>
+      <PhotoGallery
+        photos={shown}
+        label={`Michigan DevFest 2026 ${dayTitle}: ${section.title} photos`}
+      />
+      {hidden > 0 && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="mt-4 rounded-full border border-surface px-5 py-2 text-sm font-bold text-theme-primary transition-colors hover:border-sky-400/50"
+        >
+          {expanded ? 'Show fewer' : `Show all ${photos.length} photos`}
+        </button>
+      )}
+    </div>
+  )
+}
+
+PhotoSection.propTypes = {
+  section: PropTypes.shape({
+    title: PropTypes.string.isRequired,
+    photos: PropTypes.arrayOf(PropTypes.object).isRequired,
+  }).isRequired,
+  dayTitle: PropTypes.string.isRequired,
+}
 
 const STATS = [
   { value: DEVFEST_2026.attendees, label: 'Attendees' },
   { value: DEVFEST_PROGRAM_STATS.speakers, label: 'Speakers' },
   { value: DEVFEST_PROGRAM_STATS.tracks, label: 'Tracks' },
-  { value: '2', label: 'Days' },
+  { value: DEVFEST_PHOTO_COUNT, label: 'Photos' },
 ]
 
 const externalLink =
@@ -41,7 +80,7 @@ export default function DevFestRecap() {
         <header className="mb-12 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-sky-300">
-              Just Wrapped · {DEVFEST_2026.dateLabel}
+              Recap · {DEVFEST_2026.dateLabel}
             </span>
             <h2
               id="devfest-recap-title"
@@ -59,12 +98,12 @@ export default function DevFestRecap() {
               volunteered and showed up.
             </p>
           </div>
-          <Link
-            to={DEVFEST_2026.programPath}
+          <a
+            href="#schedule"
             className="inline-flex items-center justify-center rounded-full border border-sky-400/40 bg-sky-500/10 px-6 py-3 text-sm font-bold text-sky-300 transition-colors hover:bg-sky-500/20"
           >
-            See the full program
-          </Link>
+            See the schedule
+          </a>
         </header>
 
         <dl className="mb-16 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -83,8 +122,12 @@ export default function DevFestRecap() {
           ))}
         </dl>
 
-        {DAYS.map((day) => (
-          <div key={day.id} className="mb-16">
+        {DEVFEST_PHOTO_SECTIONS.map((day) => (
+          <div
+            key={day.id}
+            id={`devfest-${day.id}`}
+            className="mb-16 scroll-mt-24"
+          >
             <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-gray-400">
@@ -107,10 +150,13 @@ export default function DevFestRecap() {
                 <span className="sr-only"> (opens SmugMug in a new tab)</span>
               </a>
             </div>
-            <PhotoGallery
-              photos={day.photos}
-              label={`Michigan DevFest 2026 ${day.title} photos`}
-            />
+            {day.sections.map((section) => (
+              <PhotoSection
+                key={section.id}
+                section={section}
+                dayTitle={day.title}
+              />
+            ))}
           </div>
         ))}
 

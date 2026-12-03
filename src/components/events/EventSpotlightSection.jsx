@@ -5,6 +5,7 @@ import { DEVFEST_PROGRAM_STATS } from '@/data/2026/devfestProgram'
 import {
   DEVFEST_CONFERENCE_PHOTOS,
   DEVFEST_HACKATHON_PHOTOS,
+  DEVFEST_ARCHIVE_PATH,
   DEVFEST_PHOTOGRAPHER,
 } from '@/data/2026/devfestGallery'
 import {
@@ -13,7 +14,7 @@ import {
   bhm2027CalendarUrl,
 } from '@/data/2027/bhmSummit'
 
-const RECAP_PATH = '/events/previous?type=devfest#devfest-recap'
+const RECAP_PATH = DEVFEST_ARCHIVE_PATH
 
 // Lead keynote shot, then one from each day for the strip
 const [leadPhoto] = DEVFEST_CONFERENCE_PHOTOS

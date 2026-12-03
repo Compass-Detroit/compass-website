@@ -5,6 +5,7 @@ import {
 } from '@/data/2026/lhmSummit'
 import { DEVFEST_2026 } from '@/data/2026/devfest'
 import { DEVFEST_PROGRAM_STATS } from '@/data/2026/devfestProgram'
+import { DEVFEST_ARCHIVE_PATH } from '@/data/2026/devfestGallery'
 
 export const EVENT_TYPES = {
   devfest: { label: 'Michigan DevFest', color: 'blue', icon: 'mic' },
@@ -29,7 +30,7 @@ const allEvents = [
     tracks: String(DEVFEST_PROGRAM_STATS.tracks),
     attendees: DEVFEST_2026.attendees,
     hasSpeakerData: true,
-    recapAnchor: 'devfest-recap',
+    recapPath: DEVFEST_ARCHIVE_PATH,
     recapLabel: 'View Photos & Recap',
     description: `Michigan's 12th annual flagship developer conference — ${DEVFEST_2026.attendees} attendees, ${DEVFEST_PROGRAM_STATS.speakers} speakers, an AI Hackathon and ${DEVFEST_PROGRAM_STATS.tracks} conference tracks.`,
     externalUrl: 'https://www.midevfest.com/',

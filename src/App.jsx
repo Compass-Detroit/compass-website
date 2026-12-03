@@ -1,5 +1,11 @@
 import { Suspense, lazy } from 'react'
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom'
+import {
+  Navigate,
+  Route,
+  BrowserRouter as Router,
+  Routes,
+  useLocation,
+} from 'react-router-dom'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import TelemetryProvider from '@/components/TelemetryProvider'
 import ScrollToTop from '@/components/ScrollToTop'
@@ -20,6 +26,7 @@ const ProgramsPage = lazy(() => import('@/pages/ProgramsPage'))
 const CommunityPage = lazy(() => import('@/pages/CommunityPage'))
 const EventsPage = lazy(() => import('@/pages/EventsPage'))
 const PreviousEventsPage = lazy(() => import('@/pages/PreviousEventsPage'))
+const DevFestArchivePage = lazy(() => import('@/pages/DevFestArchivePage'))
 const GetInvolvedPage = lazy(() => import('@/pages/GetInvolvedPage'))
 const ResourcesPage = lazy(() => import('@/pages/ResourcesPage'))
 const NewsPage = lazy(() => import('@/pages/NewsPage'))
@@ -51,7 +58,13 @@ const AnalyticsDashboardPage = lazy(
 )
 const BrandKitPage = lazy(() => import('@/pages/BrandKitPage'))
 const PlatformPage = lazy(() => import('@/pages/PlatformPage'))
-const DevFestProgramPage = lazy(() => import('@/pages/DevFestProgramPage'))
+
+// /devfest was the DevFest 2026 program; it now lives on the event's archive
+// page. Keeps shared links (sessions, filters) working.
+function DevFestRedirect() {
+  const { search, hash } = useLocation()
+  return <Navigate replace to={`/events/devfest-2026${search}${hash}`} />
+}
 
 // Holds the page's height and colour while its code loads, so the footer
 // doesn't jump up and the background doesn't flash
@@ -91,7 +104,11 @@ function App() {
                   path="/events/previous"
                   element={<PreviousEventsPage />}
                 />
-                <Route path="/devfest" element={<DevFestProgramPage />} />
+                <Route
+                  path="/events/devfest-2026"
+                  element={<DevFestArchivePage />}
+                />
+                <Route path="/devfest" element={<DevFestRedirect />} />
                 <Route path="/get-involved" element={<GetInvolvedPage />} />
                 <Route path="/sponsor" element={<GetInvolvedPage />} />
                 <Route path="/partner" element={<GetInvolvedPage />} />

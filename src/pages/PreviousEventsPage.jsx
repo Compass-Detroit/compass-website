@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import SiteLayout from '@/layouts/SiteLayout'
 import LhmSummitRecap from '@/components/events/LhmSummitRecap'
-import DevFestRecap from '@/components/events/DevFestRecap'
 import {
   EVENT_TYPES,
   previousEvents,
@@ -286,9 +285,6 @@ export default function PreviousEventsPage() {
         </div>
       </section>
 
-      {(filterType === 'all' || filterType === 'devfest') &&
-        (selectedYear === 'all' || selectedYear === '2026') && <DevFestRecap />}
-
       {(filterType === 'all' || filterType === 'lhm') &&
         (selectedYear === 'all' || selectedYear === '2026') && (
           <LhmSummitRecap />
@@ -444,13 +440,19 @@ export default function PreviousEventsPage() {
                             )}
 
                             <div className="mt-auto">
-                              {event.recapAnchor ? (
+                              {event.recapPath ? (
+                                <Link
+                                  to={event.recapPath}
+                                  className="block w-full rounded-lg border border-surface bg-surface/50 px-4 py-2.5 text-center text-sm font-semibold text-theme-primary transition-colors hover:bg-surface hover:text-primary"
+                                >
+                                  {event.recapLabel ?? 'View Recap'}
+                                </Link>
+                              ) : event.recapAnchor ? (
                                 <a
                                   href={`#${event.recapAnchor}`}
                                   className="block w-full rounded-lg border border-surface bg-surface/50 px-4 py-2.5 text-center text-sm font-semibold text-theme-primary transition-colors hover:bg-surface hover:text-primary"
                                 >
-                                  {event.recapLabel ??
-                                    'View Speakers & Sessions'}
+                                  View Speakers &amp; Sessions
                                 </a>
                               ) : event.hasSpeakerData ? (
                                 <Link
