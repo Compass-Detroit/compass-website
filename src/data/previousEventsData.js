@@ -29,6 +29,8 @@ const allEvents = [
     tracks: String(DEVFEST_PROGRAM_STATS.tracks),
     attendees: DEVFEST_2026.attendees,
     hasSpeakerData: true,
+    recapAnchor: 'devfest-recap',
+    recapLabel: 'View Photos & Recap',
     description: `Michigan's 12th annual flagship developer conference — ${DEVFEST_2026.attendees} attendees, ${DEVFEST_PROGRAM_STATS.speakers} speakers, an AI Hackathon and ${DEVFEST_PROGRAM_STATS.tracks} conference tracks.`,
     externalUrl: 'https://www.midevfest.com/',
     photoCategory: 'DevFest 2026',
