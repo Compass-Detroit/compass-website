@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { FiMapPin, FiClock, FiTruck } from 'react-icons/fi'
+import { FiMapPin, FiClock, FiLayers } from 'react-icons/fi'
 import ArrowRightIcon from '@/components/ui/ArrowRightIcon'
 import usePrefersReducedMotion from '@/hooks/usePrefersReducedMotion'
 import GreektownBackdrop from '@/components/events/GreektownBackdrop'
@@ -356,6 +356,8 @@ PortalScene.propTypes = {
 
 export default function DevFestPortal() {
   const days = useDaysLeft()
+  // After the event this section lives on the archive page, told in past tense
+  const over = days < 0
 
   return (
     <section
@@ -365,17 +367,28 @@ export default function DevFestPortal() {
       <div className="relative z-[1] mx-auto max-w-[1200px] px-6 py-16 md:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] [&>*]:min-w-0">
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>Still on the fence?</p>
-            <h2 id="devfest-portal-title" className={styles.title}>
-              Step through the door to Michigan&apos;s biggest{' '}
-              <span className={styles.titleGlow}>dev weekend</span>
-            </h2>
-            <p className={styles.lede}>
-              Ship something with AI on Friday. Learn from{' '}
-              {DEVFEST_PROGRAM_STATS.conferenceSpeakers} speakers on Saturday.
-              Leave with the people you&apos;ll build with next. Here&apos;s
-              what you&apos;d miss:
+            <p className={styles.eyebrow}>
+              {over ? 'Looking back' : 'Still on the fence?'}
             </p>
+            <h2 id="devfest-portal-title" className={styles.title}>
+              {over ? 'We stepped' : 'Step'} through the door to Michigan&apos;s
+              biggest <span className={styles.titleGlow}>dev weekend</span>
+            </h2>
+            {over ? (
+              <p className={styles.lede}>
+                Hackers shipped with AI on Friday.{' '}
+                {DEVFEST_PROGRAM_STATS.conferenceSpeakers} speakers took the
+                stage on Saturday. Everyone left with the people they&apos;ll
+                build with next. A few of the sessions:
+              </p>
+            ) : (
+              <p className={styles.lede}>
+                Ship something with AI on Friday. Learn from{' '}
+                {DEVFEST_PROGRAM_STATS.conferenceSpeakers} speakers on Saturday.
+                Leave with the people you&apos;ll build with next. Here&apos;s
+                what you&apos;d miss:
+              </p>
+            )}
             <ul className="mt-6 space-y-3">
               {MUST_SEE.map((s) => (
                 <li key={s.id}>
@@ -411,17 +424,26 @@ export default function DevFestPortal() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href={DEVFEST_2026.registerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group ${styles.cta}`}
-              >
-                Get tickets
-                <span className="inline-block transition-transform group-hover:translate-x-0.5">
-                  <ArrowRightIcon />
-                </span>
-              </a>
+              {over ? (
+                <a href="#devfest-recap" className={`group ${styles.cta}`}>
+                  See the photos
+                  <span className="inline-block transition-transform group-hover:translate-x-0.5">
+                    <ArrowRightIcon />
+                  </span>
+                </a>
+              ) : (
+                <a
+                  href={DEVFEST_2026.registerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group ${styles.cta}`}
+                >
+                  Get tickets
+                  <span className="inline-block transition-transform group-hover:translate-x-0.5">
+                    <ArrowRightIcon />
+                  </span>
+                </a>
+              )}
               <span className={styles.ctaNote}>
                 {countLabel(days) ?? `${days} days to go`}
               </span>
@@ -442,34 +464,44 @@ export default function DevFestPortal() {
                 <FiMapPin aria-hidden="true" />
                 <span>{DEVFEST_2026.address}</span>
               </li>
-              <li>
-                <FiClock aria-hidden="true" />
-                <span>
-                  {DEVFEST_2026.checkIn}. Have your registration QR code ready.
-                </span>
-              </li>
-              {DEVFEST_2026.parking.map((p) => (
-                <li key={p.name}>
-                  <FiTruck aria-hidden="true" />
+              {!over && (
+                <li>
+                  <FiClock aria-hidden="true" />
                   <span>
-                    <strong>{p.name}.</strong> {p.detail}
+                    {DEVFEST_2026.checkIn}. Have your registration QR code
+                    ready.
+                  </span>
+                </li>
+              )}
+              {DEVFEST_2026.floors.map((f) => (
+                <li key={f.floor}>
+                  <FiLayers aria-hidden="true" />
+                  <span>
+                    <strong>
+                      Hotel floor {f.floor}: {f.name}.
+                    </strong>{' '}
+                    {f.detail}.
                   </span>
                 </li>
               ))}
             </ul>
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.cardLink}
-            >
-              Open in Google Maps
-              <ArrowRightIcon size={14} />
-            </a>
+            <div className={styles.cardLinks}>
+              <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.cardLink}
+              >
+                Open in Google Maps
+                <ArrowRightIcon size={14} />
+              </a>
+            </div>
           </article>
 
           <article className={styles.card} aria-labelledby="devfest-lineup">
-            <p className={styles.cardKicker}>The lineup is live</p>
+            <p className={styles.cardKicker}>
+              {over ? 'The lineup' : 'The lineup is live'}
+            </p>
             <h3 id="devfest-lineup" className={styles.cardTitle}>
               {DEVFEST_PROGRAM_STATS.speakers} speakers, the AI Hackathon and{' '}
               {DEVFEST_PROGRAM_STATS.tracks} conference tracks
@@ -524,8 +556,8 @@ export default function DevFestPortal() {
             </div>
           ))}
           <p className={styles.sponsorsMore}>
-            Plus {partnersData.fuel.map((p) => p.name).join(', ')} keeping
-            everyone caffeinated.{' '}
+            Plus {partnersData.fuel.map((p) => p.name).join(', ')}{' '}
+            {over ? 'kept' : 'keeping'} everyone caffeinated.{' '}
             <a href="mailto:sponsors@midevfest.com">Become a partner</a>
           </p>
         </section>
@@ -539,10 +571,10 @@ export default function DevFestPortal() {
             Put together by Michigan&apos;s tech communities
           </h3>
           <p className={styles.communityLede}>
-            DevFest is run by volunteers. Meetups, student chapters and
-            professional societies from Detroit to Ann Arbor, Toledo and Windsor
-            bring their members, speakers and energy to make it happen. Thank
-            you.
+            DevFest {over ? 'was' : 'is'} run by volunteers. Meetups, student
+            chapters and professional societies from Detroit to Ann Arbor,
+            Toledo and Windsor {over ? 'brought' : 'bring'} their members,
+            speakers and energy to make it happen. Thank you.
           </p>
 
           <ul className={styles.hosts}>

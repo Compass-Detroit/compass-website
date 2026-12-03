@@ -9,6 +9,7 @@ import MiniCarousel from '@/components/ui/MiniCarousel'
 import CommunityCalendar from '@/components/events/CommunityCalendar'
 import { DEVFEST_2026 } from '@/data/2026/devfest'
 import { DEVFEST_PROGRAM_STATS } from '@/data/2026/devfestProgram'
+import { BHM_2027 } from '@/data/2027/bhmSummit'
 
 const typeColors = {
   'Innovation Summit': 'bg-primary/10 text-primary border-primary/20',
@@ -127,10 +128,21 @@ const allEvents = [
       'Hollywood Casino at Greektown, 1200 Saint Antoine St, Detroit, MI',
     type: 'Industry Event',
     stages: ['engage', 'build', 'connect'],
-    statusBadge: 'Tickets on Sale',
     url: 'https://www.midevfest.com/',
     desc: `Michigan's 12th annual flagship developer conference — ${DEVFEST_2026.attendees} attendees, ${DEVFEST_PROGRAM_STATS.speakers} speakers and ${DEVFEST_PROGRAM_STATS.tracks} tracks. AI Hackathon Nov 13, Conference Nov 14. Co-produced with GDG Detroit.`,
     hasQr: true,
+  },
+  {
+    name: BHM_2027.name,
+    date: 'February 27, 2027',
+    endDate: BHM_2027.date,
+    month: 'FEB',
+    location: `${BHM_2027.venue}, ${BHM_2027.address}`,
+    type: 'Innovation Summit',
+    stages: ['engage', 'build', 'connect'],
+    statusBadge: 'RSVP Open',
+    url: BHM_2027.rsvpUrl,
+    desc: `${BHM_2027.host}. ${BHM_2027.description}`,
   },
 ]
 
@@ -304,28 +316,41 @@ export default function EventsPage() {
             COMPASS event is designed to build confidence, create connections,
             and open career pathways.
           </p>
-          <Link
-            to={DEVFEST_2026.programPath}
-            className="group mt-8 inline-flex max-w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-devfest-blue/40 bg-devfest-blue/10 px-5 py-4 transition-colors hover:border-devfest-blue hover:bg-devfest-blue/15"
-          >
-            <span className="text-xs font-bold uppercase tracking-wider text-devfest-blue-ink dark:text-devfest-ht-blue">
-              {DEVFEST_2026.name} · {DEVFEST_2026.shortDateLabel}
-            </span>
-            <span className="font-bold text-theme-primary">
-              See all {DEVFEST_PROGRAM_STATS.speakers} speakers and build your
-              schedule
-              <span
-                aria-hidden="true"
-                className="ml-1 inline-block transition-transform group-hover:translate-x-1"
-              >
-                →
+          <div className="mt-8 flex max-w-full flex-wrap gap-3">
+            <a
+              href={BHM_2027.rsvpUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex max-w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-5 py-4 transition-colors hover:border-amber-500 hover:bg-amber-500/15"
+            >
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                Up next · {BHM_2027.shortName} · {BHM_2027.shortDateLabel}
               </span>
-            </span>
-          </Link>
+              <span className="font-bold text-theme-primary">
+                RSVP now
+                <span
+                  aria-hidden="true"
+                  className="ml-1 inline-block transition-transform group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href={BHM_2027.callForSpeakersUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-2xl border border-surface px-5 py-4 text-sm font-bold text-theme-primary transition-colors hover:border-amber-500/60"
+            >
+              Call for speakers
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Featured Event Spotlight — Michigan DevFest 2026 & LHM recap */}
+      {/* Featured Event Spotlight — DevFest 2026 recap & BHM 2027 up next */}
       <EventSpotlightSection />
 
       {/* Navigator Journey Flow — how events connect */}
@@ -399,7 +424,7 @@ export default function EventsPage() {
         <div className="mx-auto max-w-[1200px] px-6 py-20">
           <div className="mb-10">
             <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-primary">
-              2026 Calendar
+              Event Calendar
             </p>
             <h2 className="text-3xl font-bold tracking-tight">
               Upcoming Events
@@ -431,13 +456,32 @@ export default function EventsPage() {
                         </span>
                       </div>
                       <div>
-                        <h3 className="text-[15px] font-semibold">{ev.name}</h3>
+                        <h3 className="text-[15px] font-semibold">
+                          {ev.url ? (
+                            <a
+                              href={ev.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hover:text-primary hover:underline"
+                            >
+                              {ev.name}
+                              <span className="sr-only">
+                                {' '}
+                                (opens in a new tab)
+                              </span>
+                            </a>
+                          ) : (
+                            ev.name
+                          )}
+                        </h3>
                         <div className="mt-1.5 flex flex-wrap gap-4">
                           <span className="flex items-center gap-2 text-[13px] text-gray-600">
                             {ev.date}
-                            <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
-                              Placeholder Date
-                            </span>
+                            {(ev.statusBadge || !ev.endDate) && (
+                              <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
+                                {ev.statusBadge ?? 'Placeholder Date'}
+                              </span>
+                            )}
                           </span>
                           <span className="flex items-center gap-1 text-[13px] text-gray-500">
                             <MapPinIcon /> {ev.location}

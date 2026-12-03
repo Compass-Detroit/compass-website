@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen, within, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import DevFestProgramPage from './DevFestProgramPage'
+import DevFestArchivePage from './DevFestArchivePage'
 import SpeakerGlobe from '@/components/devfest/SpeakerGlobe'
 import {
   DEVFEST_SPEAKERS,
@@ -12,6 +12,11 @@ vi.mock('@/layouts/SiteLayout', () => ({
   default: ({ children }) => <div>{children}</div>,
 }))
 
+// The 3D doorway section isn't under test here
+vi.mock('@/components/events/DevFestPortal', () => ({
+  default: () => <section data-testid="devfest-portal" />,
+}))
+
 // The shared setup's ResizeObserver mock can't be called with `new`
 window.ResizeObserver = class {
   observe() {}
@@ -19,21 +24,21 @@ window.ResizeObserver = class {
   disconnect() {}
 }
 
-const renderAt = (path = '/devfest') =>
+const renderAt = (path = '/events/devfest-2026') =>
   render(
     <MemoryRouter initialEntries={[path]}>
-      <DevFestProgramPage />
+      <DevFestArchivePage />
     </MemoryRouter>
   )
 
-describe('DevFestProgramPage', () => {
+describe('DevFestArchivePage', () => {
   afterEach(() => localStorage.clear())
 
   it('shows every speaker as a card and on the globe', () => {
     renderAt()
     expect(
       screen.getByRole('heading', {
-        level: 1,
+        level: 2,
         name: new RegExp(`${DEVFEST_PROGRAM_STATS.speakers} speakers`),
       })
     ).toBeInTheDocument()
@@ -49,18 +54,34 @@ describe('DevFestProgramPage', () => {
     const bar = screen.getByRole('navigation', { name: 'Jump to day' })
     expect(within(bar).getByText('AI Hackathon')).toBeInTheDocument()
     expect(within(bar).getByText('Conference')).toBeInTheDocument()
+    // The photo recap has its own day headings, so look inside the schedule
+    const schedule = screen.getByRole('region', { name: 'The two days' })
     expect(
-      screen.getByRole('heading', { name: /Friday, Nov 13/ })
+      within(schedule).getByRole('heading', { name: /Friday, Nov 13/ })
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: /Saturday, Nov 14/ })
+      within(schedule).getByRole('heading', { name: /Saturday, Nov 14/ })
     ).toBeInTheDocument()
   })
 
   it('filters both the speakers and the schedule by track', () => {
-    renderAt('/devfest?track=Build%20with%20AI')
+    renderAt('/events/devfest-2026?track=Build%20with%20AI')
     expect(screen.getByText('4 sessions match')).toBeInTheDocument()
     expect(screen.getByText('Nothing matches on Friday.')).toBeInTheDocument()
+  })
+
+  it('tells the event in past tense with the photo recap, not tickets', () => {
+    renderAt()
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Michigan DevFest/ })
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Relive it in photos/ }))
+    expect(screen.queryByRole('link', { name: /Get tickets/ })).toBeNull()
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Michigan DevFest 2026/ })
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'The two days' }))
+    expect(screen.queryByRole('heading', { name: 'Find your room' })).toBeNull()
   })
 
   it('saves a starred session to my schedule', () => {

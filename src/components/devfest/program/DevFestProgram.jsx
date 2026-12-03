@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react'
+import PropTypes from 'prop-types'
 import { useSearchParams } from 'react-router-dom'
 import {
   DEVFEST_DAYS,
@@ -30,11 +31,12 @@ import useActiveDay from './useActiveDay'
 const SESSION_BY_ID = Object.fromEntries(DEVFEST_SESSIONS.map((s) => [s.id, s]))
 
 /**
- * The /devfest program: hero, speakers and the two-day schedule. Filters and
+ * The DevFest program: hero, speakers and the two-day schedule. Filters and
  * the open session live in the URL so any view can be shared; saved sessions
- * live in this browser.
+ * live in this browser. `archived` tells it in past tense and drops the
+ * day-of blocks (now/next, room map).
  */
-export default function DevFestProgram() {
+export default function DevFestProgram({ archived = false }) {
   const [params, setParams] = useSearchParams()
   const now = useNow(params.get('now'))
   const { saved, toggle } = useMySchedule()
@@ -117,9 +119,10 @@ export default function DevFestProgram() {
         now={now}
         globePaused={Boolean(openSession)}
         onOpen={open}
+        archived={archived}
       />
-      <NowNext now={now} onOpen={open} />
-      <VenueMap />
+      {!archived && <NowNext now={now} onOpen={open} />}
+      {!archived && <VenueMap />}
       <SpeakerShowcase
         track={track}
         onTrackChange={(t) => update({ track: t })}
@@ -139,11 +142,12 @@ export default function DevFestProgram() {
             id="schedule-title"
             className="mt-2 text-3xl font-black tracking-tight md:text-4xl"
           >
-            Plan your two days
+            {archived ? 'The two days' : 'Plan your two days'}
           </h2>
           <p className="mt-2 max-w-xl text-theme-secondary">
-            Friday and Saturday are both below. Star sessions to build your own
-            schedule; it stays in this browser.
+            {archived
+              ? 'Friday and Saturday as they ran. Open any session for its details, or star the ones you want to remember; your list stays in this browser.'
+              : 'Friday and Saturday are both below. Star sessions to build your own schedule; it stays in this browser.'}
           </p>
           <ScheduleFilters
             filters={filters}
@@ -202,4 +206,8 @@ export default function DevFestProgram() {
       />
     </>
   )
+}
+
+DevFestProgram.propTypes = {
+  archived: PropTypes.bool,
 }

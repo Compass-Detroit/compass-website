@@ -440,7 +440,14 @@ export default function PreviousEventsPage() {
                             )}
 
                             <div className="mt-auto">
-                              {event.recapAnchor ? (
+                              {event.recapPath ? (
+                                <Link
+                                  to={event.recapPath}
+                                  className="block w-full rounded-lg border border-surface bg-surface/50 px-4 py-2.5 text-center text-sm font-semibold text-theme-primary transition-colors hover:bg-surface hover:text-primary"
+                                >
+                                  {event.recapLabel ?? 'View Recap'}
+                                </Link>
+                              ) : event.recapAnchor ? (
                                 <a
                                   href={`#${event.recapAnchor}`}
                                   className="block w-full rounded-lg border border-surface bg-surface/50 px-4 py-2.5 text-center text-sm font-semibold text-theme-primary transition-colors hover:bg-surface hover:text-primary"

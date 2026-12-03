@@ -144,8 +144,9 @@ export default function VenueMap() {
           Find your room
         </h2>
         <p className="mt-2 max-w-xl text-theme-secondary">
-          Everything happens in the {DEVFEST_2026.venue} conference center. Each
-          track has its own room, colored to match the schedule.
+          This is the conference center on the hotel’s 5th floor, where the
+          whole event took place. Each track has its own room, colored to match
+          the schedule.
         </p>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
@@ -382,12 +383,6 @@ export default function VenueMap() {
                 {DEVFEST_2026.checkIn}
               </dd>
             </div>
-            {DEVFEST_2026.parking.map((p) => (
-              <div key={p.name}>
-                <dt className="font-extrabold">Parking: {p.name}</dt>
-                <dd className="mt-1 text-theme-secondary">{p.detail}</dd>
-              </div>
-            ))}
             <div>
               <dt className="font-extrabold">Rooms</dt>
               <dd className="mt-2">

@@ -23,20 +23,19 @@ export const DEVFEST_2026 = {
   registerUrl:
     'https://gdg.community.dev/events/details/google-gdg-detroit-presents-michigan-devfest-ai-hackathon-2026/',
   siteUrl: 'https://www.midevfest.com/',
-  // Check-in is at the conference center entrance, not the hotel address
-  // Check-in is at the conference center entrance, not the hotel address
-  entrance: 'Conference Center, 555 E. Lafayette St',
-  checkIn:
-    'Check-in at the Conference Center, 555 E. Lafayette St · doors open 8:00 AM',
-  parking: [
+  // The whole event is in the hotel's 5th-floor conference center
+  entrance: 'Hotel conference center, 5th floor',
+  checkIn: 'Check-in on the 5th floor of the hotel · doors open 8:00 AM',
+  floors: [
     {
-      name: 'Greektown parking structure (free)',
-      detail:
-        "1211 Crysler Dr. Enter from the I-375 Lafayette ramp and tell the guard you're there for Michigan DevFest.",
+      floor: 5,
+      name: 'Conference center',
+      detail: 'Check-in, keynotes, talks, workshops, lunch and the hackathon',
+      tone: 'blue',
     },
   ],
-  // Full speaker and session lineup lives on this site's program page
-  programPath: '/devfest',
+  // Speakers, sessions and photos live on this site's archive page
+  programPath: '/events/devfest-2026',
   logoWhite: `${ASSETS}/midevfest-logo-white.svg`,
   logoBlack: `${ASSETS}/midevfest-logo-black.svg`,
   flyer: {
