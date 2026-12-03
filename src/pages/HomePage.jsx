@@ -13,9 +13,8 @@ import CommunityCalendar from '@/components/events/CommunityCalendar'
 import WelcomeBanner from '@/components/WelcomeBanner'
 import FirstVisitGuide from '@/components/FirstVisitGuide'
 import CommunityVibes from '@/components/CommunityVibes'
-import EventSpotlightSection from '@/components/events/EventSpotlightSection'
-import DevFestHero from '@/components/events/DevFestHero'
-import DevFestPortal from '@/components/events/DevFestPortal'
+import BhmSummitHero from '@/components/events/BhmSummitHero'
+import DevFestHighlights from '@/components/events/DevFestHighlights'
 import useCountUp from '@/hooks/useCountUp'
 import usePrefersReducedMotion from '@/hooks/usePrefersReducedMotion'
 import styles from './HomePage.module.css'
@@ -601,9 +600,8 @@ export default function HomePage() {
 
   return (
     <SiteLayout>
-      {/* Lead hero — Michigan DevFest '26 tickets */}
-      <DevFestHero />
-      <DevFestPortal />
+      {/* Lead hero — BHM Innovation Summit 2027 tickets */}
+      <BhmSummitHero />
 
       {/* Mission hero with animated compass */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[var(--surface)] via-[var(--surface-elevated)] to-[var(--surface)] border-b border-[var(--border)]">
@@ -695,8 +693,8 @@ export default function HomePage() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-24 bg-gradient-to-t from-black to-transparent" />
       </section>
 
-      {/* Event Spotlight — DevFest 2026 recap & BHM 2027 up next, right after the heroes */}
-      <EventSpotlightSection />
+      {/* DevFest 2026 photo reel, right after the heroes */}
+      <DevFestHighlights />
 
       {/* Welcome Banner for newcomers */}
       <div className="py-8">
