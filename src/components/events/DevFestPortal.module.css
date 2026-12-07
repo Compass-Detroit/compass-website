@@ -705,6 +705,14 @@
   font-weight: 800;
 }
 
+/* Several links at the foot of one card */
+.cardLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: auto;
+}
+
 .cardLink:hover {
   text-decoration: underline;
   text-underline-offset: 4px;

@@ -4,6 +4,7 @@ import SiteLayout from '@/layouts/SiteLayout'
 import GalleryImage from '@/components/ui/GalleryImage'
 import { CATALOG_PHOTOS } from '@/data/galleryData'
 import { LHM_CATALOG_PHOTOS } from '@/data/2026/lhmGallery'
+import { DEVFEST_CATALOG_PHOTOS } from '@/data/2026/devfestGallery'
 import {
   FaChevronLeft,
   FaChevronRight,
@@ -17,7 +18,7 @@ import {
 
 const ALL_GALLERY_PHOTOS =
   CATALOG_PHOTOS && CATALOG_PHOTOS.length > 0
-    ? [...LHM_CATALOG_PHOTOS, ...CATALOG_PHOTOS]
+    ? [...DEVFEST_CATALOG_PHOTOS, ...LHM_CATALOG_PHOTOS, ...CATALOG_PHOTOS]
     : [
         {
           id: 'img-1',
@@ -531,7 +532,7 @@ export default function GalleryPage() {
                 }}
               >
                 <GalleryImage
-                  src={img.src}
+                  src={img.thumb ?? img.src}
                   alt={img.title}
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                   width={400}

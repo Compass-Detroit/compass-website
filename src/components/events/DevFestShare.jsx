@@ -4,7 +4,7 @@ import { FaLinkedinIn, FaXTwitter, FaFacebookF } from 'react-icons/fa6'
 import { FiShare2, FiCheck } from 'react-icons/fi'
 import { DEVFEST_2026 } from '@/data/2026/devfest'
 
-const SHARE_TEXT = `I'm going to Michigan DevFest '26 — AI Hackathon + Tech Conference, Nov 13–14 at ${DEVFEST_2026.venue}, Detroit. Grab a ticket and come build with us!`
+const SHARE_TEXT = `Relive Michigan DevFest '26 — the AI Hackathon + Tech Conference, Nov 13–14 at ${DEVFEST_2026.venue}, Detroit: photos, speakers and every session.`
 
 const shareLinks = (url) => [
   {
@@ -34,7 +34,7 @@ const shareLinks = (url) => [
 
 // Native share sheet where supported (phones), copy-link fallback elsewhere
 export default function DevFestShare({
-  url = DEVFEST_2026.registerUrl,
+  url = `${window.location.origin}${DEVFEST_2026.programPath}`,
   className = '',
 }) {
   const [copied, setCopied] = useState(false)
