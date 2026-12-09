@@ -17,6 +17,10 @@ export const BHM_2027 = {
   rsvpUrl:
     'https://gdg.community.dev/events/details/google-gdg-detroit-presents-detroit-black-history-month-innovation-summit-2027/cohost-gdg-detroit/',
   callForSpeakersUrl: 'https://bit.ly/compass-speakers-27',
+  siteUrl: 'https://bhmsummit.com/',
+  siteLabel: 'bhmsummit.com',
+  // bhmsummit.com still shows the 2026 schedule and speakers
+  tbaNote: 'Speakers, schedule and more info to be announced.',
   partners: [
     'NSBE Detroit',
     'SHPE Detroit',
@@ -38,7 +42,7 @@ export const bhm2027CalendarUrl = `https://calendar.google.com/calendar/render?$
     action: 'TEMPLATE',
     text: BHM_2027.name,
     dates: '20270227T130000Z/20270227T213000Z',
-    details: `RSVP: ${BHM_2027.rsvpUrl}`,
+    details: `Event site: ${BHM_2027.siteUrl}\nRSVP: ${BHM_2027.rsvpUrl}`,
     location: `${BHM_2027.venue}, ${BHM_2027.address}`,
   }
 )}`

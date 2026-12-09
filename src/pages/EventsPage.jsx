@@ -227,7 +227,7 @@ const eventLegacy = [
     edition: '4th Annual',
     color: 'orange',
     desc: 'Celebrating Black innovation and excellence in technology across Detroit.',
-    link: 'https://bit.ly/bhm-summit-website',
+    link: BHM_2027.siteUrl,
     stats: { speakers: '30+', attendees: '200+', tracks: '4' },
   },
   {
@@ -344,6 +344,15 @@ export default function EventsPage() {
               className="inline-flex items-center rounded-2xl border border-surface px-5 py-4 text-sm font-bold text-theme-primary transition-colors hover:border-amber-500/60"
             >
               Call for speakers
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href={BHM_2027.siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-2xl border border-surface px-5 py-4 text-sm font-bold text-theme-primary transition-colors hover:border-amber-500/60"
+            >
+              {BHM_2027.siteLabel}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>

@@ -8,6 +8,7 @@ import {
 import MiniCarousel from '@/components/ui/MiniCarousel'
 import { DEVFEST_PROGRAM_STATS } from '@/data/2026/devfestProgram'
 import { DEVFEST_2026 } from '@/data/2026/devfest'
+import { BHM_2027 } from '@/data/2027/bhmSummit'
 
 const eventSites = [
   {
@@ -45,7 +46,7 @@ const eventSites = [
   },
   {
     name: 'BHM Innovation Summit',
-    url: 'https://bit.ly/bhm-summit-website',
+    url: BHM_2027.siteUrl,
     accent: 'bg-orange-500/10 text-orange-400',
     tag: '4th Annual',
     description:

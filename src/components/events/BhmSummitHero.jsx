@@ -89,6 +89,19 @@ export default function BhmSummitHero() {
           <p className="mt-6 max-w-xl leading-relaxed text-gray-300">
             {BHM_2027.description}
           </p>
+          <p className="mt-3 max-w-xl text-sm text-amber-100/80">
+            {BHM_2027.tbaNote} Follow along at{' '}
+            <a
+              href={BHM_2027.siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200"
+            >
+              {BHM_2027.siteLabel}
+              <NewTab />
+            </a>
+            .
+          </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -101,6 +114,15 @@ export default function BhmSummitHero() {
               <span className="inline-block transition-transform group-hover:translate-x-0.5">
                 <ArrowRightIcon />
               </span>
+              <NewTab />
+            </a>
+            <a
+              href={BHM_2027.siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-xl border border-amber-400/40 bg-amber-500/10 px-5 py-3.5 text-sm font-bold text-amber-200 transition-colors hover:bg-amber-500/20"
+            >
+              Summit website
               <NewTab />
             </a>
             <a
