@@ -740,17 +740,26 @@ export default function HomePage() {
                 infrastructure.
               </p>
               <div className="hero-stagger flex flex-wrap justify-center gap-4 md:justify-start">
-                <Link
-                  to="/get-involved"
+                <a
+                  href={COMPASS_SIGNUP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-4 text-[15px] font-extrabold text-black shadow-xl shadow-primary/25 transition-all hover:bg-primary-400 hover:shadow-primary/40 hover:-translate-y-0.5"
                 >
-                  Become a Navigator
+                  Join Compass
                   <span className="inline-block transition-transform group-hover:translate-x-0.5">
                     <ArrowRightIcon />
                   </span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <Link
+                  to="/get-involved#navigators"
+                  className="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface-card)] px-7 py-4 text-[15px] font-extrabold text-[var(--text-primary)] transition-all hover:border-primary/60 hover:text-primary hover:-translate-y-0.5"
+                >
+                  Become a Navigator
                 </Link>
                 <Link
-                  to="/get-involved"
+                  to="/get-involved#partners"
                   className="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface-card)] px-7 py-4 text-[15px] font-extrabold text-[var(--text-primary)] transition-all hover:border-primary/60 hover:text-primary hover:-translate-y-0.5"
                 >
                   Partner with Us

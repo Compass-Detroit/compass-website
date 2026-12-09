@@ -3,6 +3,7 @@ import ArrowRightIcon from '@/components/ui/ArrowRightIcon'
 import CheckIcon from '@/components/ui/CheckIcon'
 import { careerMentorshipPhotos } from '@/data/galleryPhotos'
 import MiniCarousel from '@/components/ui/MiniCarousel'
+import { COMPASS_SIGNUP_URL } from '@/data/2027/bhmSummit'
 
 // Partner & sponsor logos
 import GoogleLogo from '@/assets/images/sponsors/Google_logo.webp'
@@ -125,6 +126,17 @@ export default function GetInvolvedPage() {
             Whether you&apos;re a tech professional, a student, an employer, or
             a community organization — here&apos;s how to get started.
           </p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href={COMPASS_SIGNUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-4 text-[15px] font-extrabold text-black shadow-xl shadow-primary/25 transition-all hover:-translate-y-0.5 hover:bg-primary-400"
+            >
+              Join Compass <ArrowRightIcon />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -142,7 +154,8 @@ export default function GetInvolvedPage() {
             {pathways.map((pw) => (
               <div
                 key={pw.tag}
-                className="rounded-xl border border-surface bg-surface-card p-8 md:p-10"
+                id={pw.tag.toLowerCase().replaceAll(' ', '-')}
+                className="scroll-mt-24 rounded-xl border border-surface bg-surface-card p-8 md:p-10"
               >
                 <div className="grid gap-8 lg:grid-cols-5">
                   <div className="lg:col-span-3">
@@ -184,7 +197,7 @@ export default function GetInvolvedPage() {
       </section>
 
       {/* Current & Past Partners */}
-      <section className="border-t border-surface">
+      <section id="partners" className="scroll-mt-20 border-t border-surface">
         <div className="mx-auto max-w-[1200px] px-6 py-20">
           <div className="mb-12 text-center">
             <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-primary">
