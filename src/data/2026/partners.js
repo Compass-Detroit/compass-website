@@ -171,6 +171,8 @@ We are committed to significantly improving the lives of as many people as possi
       id: 20,
       name: 'GDG on Campus EMU',
       logo: `${MIDEVFEST_CDN}/c5a1c43602f3e2a92e702d95c5f67e8b834a609e-400x400.png`,
+      // White lettering: needs a dark tile
+      logoOnDark: true,
       desc: 'Google Developer Group at Eastern Michigan University is a student chapter interested in Google technologies.',
       url: 'https://gdg.community.dev/gdg-on-campus-eastern-michigan-university/',
       tier: 'Community Partner',
