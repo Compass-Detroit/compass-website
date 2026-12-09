@@ -3,6 +3,7 @@ import { useCalendarEvents } from '@/utils/useCalendarEvents'
 import { getSubscribeUrl } from '@/utils/generateICS'
 import AddToCalendarButton from './AddToCalendarButton'
 import ScheduleView from './ScheduleView'
+import { CALENDAR_2027 } from '@/data/2027/events'
 
 const categoryColors = {
   Workshop: {
@@ -444,6 +445,8 @@ const PLACEHOLDER_EVENTS = [
     category: 'Networking',
     desc: 'Thanksgiving week mixer.',
   },
+  // 2027 save-the-dates
+  ...CALENDAR_2027,
 ]
 
 const CALENDAR_ID = 'community-calendar@compass-detroit.com'

@@ -10,12 +10,14 @@ import CommunityCalendar from '@/components/events/CommunityCalendar'
 import { DEVFEST_2026 } from '@/data/2026/devfest'
 import { DEVFEST_PROGRAM_STATS } from '@/data/2026/devfestProgram'
 import { BHM_2027 } from '@/data/2027/bhmSummit'
+import { EVENTS_2027, saveTheDateUrl } from '@/data/2027/events'
 
 const typeColors = {
   'Innovation Summit': 'bg-primary/10 text-primary border-primary/20',
   'Pride Summit': 'bg-primary/10 text-primary border-primary/20',
   Hackathon: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
   'Industry Event': 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+  'Community Mixer': 'bg-violet-500/10 text-violet-400 border-violet-500/20',
 }
 
 const journeyStages = [
@@ -132,18 +134,21 @@ const allEvents = [
     desc: `Michigan's 12th annual flagship developer conference — ${DEVFEST_2026.attendees} attendees, ${DEVFEST_PROGRAM_STATS.speakers} speakers and ${DEVFEST_PROGRAM_STATS.tracks} tracks. AI Hackathon Nov 13, Conference Nov 14. Co-produced with GDG Detroit.`,
     hasQr: true,
   },
-  {
-    name: BHM_2027.name,
-    date: 'February 27, 2027',
-    endDate: BHM_2027.date,
-    month: 'FEB',
-    location: `${BHM_2027.venue}, ${BHM_2027.address}`,
-    type: 'Innovation Summit',
-    stages: ['engage', 'build', 'connect'],
-    statusBadge: 'RSVP Open',
-    url: BHM_2027.rsvpUrl,
-    desc: `${BHM_2027.host}. ${BHM_2027.description}`,
-  },
+  // 2027 lineup: undated events carry a status badge instead of a date
+  ...EVENTS_2027.map((ev) => ({
+    name: ev.name,
+    date: ev.dateLabel,
+    endDate: ev.end,
+    month: ev.month,
+    location: ev.location,
+    type: ev.type,
+    stages: ev.stages,
+    statusBadge: ev.status,
+    url: ev.siteUrl ?? ev.url,
+    rsvpUrl: ev.siteUrl ? ev.url : undefined,
+    calendarUrl: saveTheDateUrl(ev),
+    desc: ev.desc,
+  })),
 ]
 
 const pastEvents = allEvents.filter((ev) => !isUpcoming(ev.date, ev.endDate))
@@ -227,7 +232,7 @@ const eventLegacy = [
     edition: '4th Annual',
     color: 'orange',
     desc: 'Celebrating Black innovation and excellence in technology across Detroit.',
-    link: 'https://bit.ly/bhm-summit-website',
+    link: BHM_2027.siteUrl,
     stats: { speakers: '30+', attendees: '200+', tracks: '4' },
   },
   {
@@ -346,6 +351,15 @@ export default function EventsPage() {
               Call for speakers
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
+            <a
+              href={BHM_2027.siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-2xl border border-surface px-5 py-4 text-sm font-bold text-theme-primary transition-colors hover:border-amber-500/60"
+            >
+              {BHM_2027.siteLabel}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
         </div>
       </section>
@@ -420,7 +434,7 @@ export default function EventsPage() {
       </section>
 
       {/* Upcoming Events — timeline with journey tags */}
-      <section>
+      <section id="upcoming-events" className="scroll-mt-20">
         <div className="mx-auto max-w-[1200px] px-6 py-20">
           <div className="mb-10">
             <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-primary">
@@ -490,6 +504,39 @@ export default function EventsPage() {
                         <p className="mt-3 text-sm leading-relaxed text-gray-500">
                           {ev.desc}
                         </p>
+                        {(ev.calendarUrl || ev.rsvpUrl) && (
+                          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13px] font-semibold">
+                            {ev.calendarUrl && (
+                              <a
+                                href={ev.calendarUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-primary hover:text-primary-400 hover:underline"
+                              >
+                                Save the date
+                                <span className="sr-only">
+                                  {' '}
+                                  for {ev.name} to Google Calendar (opens in a
+                                  new tab)
+                                </span>
+                              </a>
+                            )}
+                            {ev.rsvpUrl && (
+                              <a
+                                href={ev.rsvpUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-primary hover:text-primary-400 hover:underline"
+                              >
+                                RSVP
+                                <span className="sr-only">
+                                  {' '}
+                                  for {ev.name} (opens in a new tab)
+                                </span>
+                              </a>
+                            )}
+                          </div>
+                        )}
                         {/* Journey stage tags */}
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           {ev.stages.map((stageId) => {

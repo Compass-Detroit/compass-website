@@ -16,6 +16,8 @@ import CommunityVibes from '@/components/CommunityVibes'
 import BhmSummitHero from '@/components/events/BhmSummitHero'
 import DevFestHighlights from '@/components/events/DevFestHighlights'
 import useCountUp from '@/hooks/useCountUp'
+import { EVENTS_2027, isUpcoming2027, saveTheDateUrl } from '@/data/2027/events'
+import { COMPASS_SIGNUP_URL } from '@/data/2027/bhmSummit'
 import usePrefersReducedMotion from '@/hooks/usePrefersReducedMotion'
 import styles from './HomePage.module.css'
 import {
@@ -166,53 +168,15 @@ const SUMMITS = [
   },
 ]
 
-const allEvents = [
-  {
-    name: 'Black History Month Innovation Summit',
-    date: 'February 2026',
-    location: 'Detroit, MI',
-    type: 'Innovation Summit',
-  },
-  {
-    name: "International Women's Day Innovation Summit",
-    date: 'March 2026',
-    location: 'Detroit, MI',
-    type: 'Innovation Summit',
-  },
-  {
-    name: 'Detroit Pride Innovation Summit',
-    date: 'June 2026',
-    location: 'IBM Detroit',
-    type: 'Pride Summit',
-    accent: 'pride',
-  },
-  {
-    name: 'Latin Heritage Month Innovation Summit',
-    date: 'September 19, 2026',
-    endDate: '2026-09-19',
-    location: 'WSU Anderson Engineering Building',
-    type: 'Innovation Summit',
-  },
-  {
-    name: 'Michigan DevFest 2026',
-    date: 'November 13–14, 2026',
-    endDate: '2026-11-14',
-    location: 'Hollywood Casino at Greektown',
-    type: 'Industry Event',
-  },
-]
+const upcomingEvents = EVENTS_2027.filter((ev) => isUpcoming2027(ev))
 
-function isUpcoming(dateStr, endDate) {
-  // An exact end date wins over the month-level label
-  if (endDate) return new Date(`${endDate}T23:59:59`) >= new Date()
-  const parsed = new Date(`1 ${dateStr}`)
-  const now = new Date()
-  // Compare by month: event is upcoming if its month-end hasn't passed
-  parsed.setMonth(parsed.getMonth() + 1, 0) // last day of event month
-  return parsed >= now
+// "27" or "14–16" for the date tile; "—" until the event has a date
+function dayRange(ev) {
+  if (!ev.start) return '—'
+  const first = Number(ev.start.slice(8))
+  const last = Number(ev.end.slice(8))
+  return first === last ? first : `${first}–${last}`
 }
-
-const upcomingEvents = allEvents.filter((ev) => isUpcoming(ev.date, ev.endDate))
 
 function CalendarIcon() {
   return (
@@ -603,6 +567,145 @@ export default function HomePage() {
       {/* Lead hero — BHM Innovation Summit 2027 tickets */}
       <BhmSummitHero />
 
+      {/* Upcoming Events — 2027 save-the-dates */}
+      <section id="upcoming-events" aria-labelledby="upcoming-events-title">
+        <div className="mx-auto max-w-[1200px] px-6 py-20">
+          <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-primary">
+                Save the Date · 2027
+              </p>
+              <h2
+                id="upcoming-events-title"
+                className="text-3xl font-bold tracking-tight"
+              >
+                Upcoming Events
+              </h2>
+              <p className={`mt-3 max-w-xl text-[15px] ${styles.cardLabel}`}>
+                Mark your calendar for a year of summits, hackathons and
+                community nights across Detroit.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href={COMPASS_SIGNUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-extrabold text-black shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary-400"
+              >
+                Join Compass <ArrowRightIcon />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <Link
+                to="/events#upcoming-events"
+                className="hidden items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-400 sm:inline-flex"
+              >
+                View all events <ArrowRightIcon />
+              </Link>
+            </div>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {upcomingEvents.map((ev) => {
+              const calendarUrl = saveTheDateUrl(ev)
+              return (
+                <li
+                  key={ev.id}
+                  className="flex flex-col rounded-xl border border-surface bg-surface-card p-5 transition-colors hover:border-primary/40"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex size-14 shrink-0 flex-col items-center justify-center rounded-lg bg-primary/[0.08] text-primary">
+                      <span className="text-[10px] font-bold tracking-wider">
+                        {ev.month}
+                      </span>
+                      <span className="text-lg font-black leading-none">
+                        {dayRange(ev)}
+                      </span>
+                    </div>
+                    <span className="w-fit whitespace-nowrap rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                      {ev.type}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-[15px] font-semibold">
+                    {ev.shortName}
+                  </h3>
+                  <div
+                    className={`mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[13px] ${styles.cardLabel}`}
+                  >
+                    <span>{ev.dateLabel}</span>
+                    <span className="flex items-center gap-1">
+                      <MapPinIcon /> {ev.shortLocation}
+                    </span>
+                  </div>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5 text-sm font-semibold">
+                    {calendarUrl ? (
+                      <a
+                        href={calendarUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-primary hover:text-primary-400"
+                      >
+                        <CalendarIcon /> Save the date
+                        <span className="sr-only">
+                          {' '}
+                          for {ev.shortName} to Google Calendar (opens in a new
+                          tab)
+                        </span>
+                      </a>
+                    ) : (
+                      <span className={styles.cardLabel}>
+                        Date announced soon
+                      </span>
+                    )}
+                    {ev.siteUrl && (
+                      <a
+                        href={ev.siteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--text-primary)] hover:text-primary"
+                      >
+                        Website
+                        <span className="sr-only">
+                          {' '}
+                          for {ev.shortName} (opens in a new tab)
+                        </span>
+                      </a>
+                    )}
+                    {ev.url ? (
+                      <a
+                        href={ev.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[var(--text-primary)] hover:text-primary"
+                      >
+                        RSVP <ArrowRightIcon />
+                        <span className="sr-only">
+                          {' '}
+                          for {ev.shortName} (opens in a new tab)
+                        </span>
+                      </a>
+                    ) : (
+                      ev.start && (
+                        <span className={`text-xs ${styles.cardLabel}`}>
+                          Event site coming soon
+                        </span>
+                      )
+                    )}
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+          <div className="mt-6 sm:hidden">
+            <Link
+              to="/events#upcoming-events"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
+            >
+              View all events <ArrowRightIcon />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Mission hero with animated compass */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[var(--surface)] via-[var(--surface-elevated)] to-[var(--surface)] border-b border-[var(--border)]">
         {/* Background orbs */}
@@ -637,17 +740,26 @@ export default function HomePage() {
                 infrastructure.
               </p>
               <div className="hero-stagger flex flex-wrap justify-center gap-4 md:justify-start">
-                <Link
-                  to="/get-involved"
+                <a
+                  href={COMPASS_SIGNUP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-4 text-[15px] font-extrabold text-black shadow-xl shadow-primary/25 transition-all hover:bg-primary-400 hover:shadow-primary/40 hover:-translate-y-0.5"
                 >
-                  Become a Navigator
+                  Join Compass
                   <span className="inline-block transition-transform group-hover:translate-x-0.5">
                     <ArrowRightIcon />
                   </span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <Link
+                  to="/get-involved#navigators"
+                  className="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface-card)] px-7 py-4 text-[15px] font-extrabold text-[var(--text-primary)] transition-all hover:border-primary/60 hover:text-primary hover:-translate-y-0.5"
+                >
+                  Become a Navigator
                 </Link>
                 <Link
-                  to="/get-involved"
+                  to="/get-involved#partners"
                   className="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface-card)] px-7 py-4 text-[15px] font-extrabold text-[var(--text-primary)] transition-all hover:border-primary/60 hover:text-primary hover:-translate-y-0.5"
                 >
                   Partner with Us
@@ -868,66 +980,6 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Events Preview */}
-      <section>
-        <div className="mx-auto max-w-[1200px] px-6 py-20">
-          <div className="mb-10 flex items-end justify-between">
-            <div>
-              <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-primary">
-                2026 Programming
-              </p>
-              <h2 className="text-3xl font-bold tracking-tight">
-                Upcoming Events
-              </h2>
-            </div>
-            <Link
-              to="/events"
-              className="hidden items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-400 sm:inline-flex"
-            >
-              View all events <ArrowRightIcon />
-            </Link>
-          </div>
-          <div className="flex flex-col gap-2">
-            {upcomingEvents.map((ev) => (
-              <div
-                key={ev.name}
-                className="group flex flex-col gap-3 rounded-xl border border-surface bg-surface-card p-5 transition-colors hover:border-primary/40 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="flex items-center gap-5">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/[0.08] text-primary">
-                    <CalendarIcon />
-                  </div>
-                  <div>
-                    <div className="text-[15px] font-semibold">{ev.name}</div>
-                    <div className="mt-1 flex gap-4">
-                      <span className={`text-[13px] ${styles.cardLabel}`}>
-                        {ev.date}
-                      </span>
-                      <span
-                        className={`flex items-center gap-1 text-[13px] ${styles.cardLabel}`}
-                      >
-                        <MapPinIcon /> {ev.location}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <span className="w-fit whitespace-nowrap rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                  {ev.type}
-                </span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 sm:hidden">
-            <Link
-              to="/events"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
-            >
-              View all events <ArrowRightIcon />
-            </Link>
           </div>
         </div>
       </section>

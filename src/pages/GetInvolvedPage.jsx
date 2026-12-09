@@ -3,6 +3,8 @@ import ArrowRightIcon from '@/components/ui/ArrowRightIcon'
 import CheckIcon from '@/components/ui/CheckIcon'
 import { careerMentorshipPhotos } from '@/data/galleryPhotos'
 import MiniCarousel from '@/components/ui/MiniCarousel'
+import { COMPASS_SIGNUP_URL } from '@/data/2027/bhmSummit'
+import { partnersData as devfest2026Partners } from '@/data/2026/partners'
 
 // Partner & sponsor logos
 import GoogleLogo from '@/assets/images/sponsors/Google_logo.webp'
@@ -16,7 +18,6 @@ import AkkodisLogo from '@/assets/images/sponsors/Akkodis.webp'
 import SpinDanceLogo from '@/assets/images/sponsors/SpinDance.webp'
 import RIISLogo from '@/assets/images/sponsors/RIIS.webp'
 import ComposablesLogo from '@/assets/images/sponsors/Composables.webp'
-import RebusLogo from '@/assets/images/sponsors/rebus_blue70_on_blue20-260h.webp'
 
 const currentSponsors = [
   { name: 'Google', logo: GoogleLogo },
@@ -30,10 +31,21 @@ const currentSponsors = [
   { name: 'SpinDance', logo: SpinDanceLogo },
   { name: 'RIIS', logo: RIISLogo },
   { name: 'Composables', logo: ComposablesLogo },
-  { name: 'Rebus', logo: RebusLogo },
 ]
 
-const emptySlots = 4 // number of "your logo here" placeholder slots
+// Michigan DevFest 2026 sponsors, community and fuel partners not already
+// listed above
+const devfestSponsors = [
+  ...devfest2026Partners.tierOrder.flatMap((tier) => devfest2026Partners[tier]),
+  ...devfest2026Partners.organizations,
+  ...devfest2026Partners.fuel,
+]
+  .filter((p) => !currentSponsors.some((s) => s.name === p.name))
+  .map(({ name, logo, logoOnDark }) => ({ name, logo, logoOnDark }))
+
+const sponsors = [...currentSponsors, ...devfestSponsors]
+
+const emptySlots = 3 // "your logo here" slots; fills the last row of 6
 
 const pathways = [
   {
@@ -125,6 +137,17 @@ export default function GetInvolvedPage() {
             Whether you&apos;re a tech professional, a student, an employer, or
             a community organization — here&apos;s how to get started.
           </p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href={COMPASS_SIGNUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-4 text-[15px] font-extrabold text-black shadow-xl shadow-primary/25 transition-all hover:-translate-y-0.5 hover:bg-primary-400"
+            >
+              Join Compass <ArrowRightIcon />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -142,7 +165,8 @@ export default function GetInvolvedPage() {
             {pathways.map((pw) => (
               <div
                 key={pw.tag}
-                className="rounded-xl border border-surface bg-surface-card p-8 md:p-10"
+                id={pw.tag.toLowerCase().replaceAll(' ', '-')}
+                className="scroll-mt-24 rounded-xl border border-surface bg-surface-card p-8 md:p-10"
               >
                 <div className="grid gap-8 lg:grid-cols-5">
                   <div className="lg:col-span-3">
@@ -184,7 +208,7 @@ export default function GetInvolvedPage() {
       </section>
 
       {/* Current & Past Partners */}
-      <section className="border-t border-surface">
+      <section id="partners" className="scroll-mt-20 border-t border-surface">
         <div className="mx-auto max-w-[1200px] px-6 py-20">
           <div className="mb-12 text-center">
             <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-primary">
@@ -200,15 +224,19 @@ export default function GetInvolvedPage() {
           </div>
           {/* Sponsor logo grid */}
           <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6">
-            {currentSponsors.map((sponsor) => (
+            {sponsors.map((sponsor) => (
+              // Light tiles keep dark logos readable in both themes; the
+              // max-size box lets square marks grow as tall as wide ones
               <div
                 key={sponsor.name}
-                className="flex items-center justify-center rounded-xl border border-surface bg-surface-card p-4 transition-all hover:border-primary/30 hover:bg-primary/[0.04]"
+                className={`flex aspect-[3/2] items-center justify-center rounded-xl border border-surface transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 ${
+                  sponsor.logoOnDark ? 'bg-slate-900' : 'bg-white'
+                }`}
               >
                 <img
                   src={sponsor.logo}
                   alt={sponsor.name}
-                  className="h-10 w-auto object-contain opacity-70 transition-opacity hover:opacity-100"
+                  className="max-h-[84%] max-w-[78%] object-contain"
                   loading="lazy"
                 />
               </div>

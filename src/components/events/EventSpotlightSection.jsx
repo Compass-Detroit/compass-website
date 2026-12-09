@@ -181,8 +181,21 @@ export default function EventSpotlightSection() {
               <p className="mb-2 text-sm font-semibold text-amber-200">
                 {BHM_2027.dateLabel} · {BHM_2027.timeLabel}
               </p>
-              <p className="mb-6 text-sm leading-relaxed text-gray-300">
+              <p className="mb-2 text-sm leading-relaxed text-gray-300">
                 {BHM_2027.host} at the {BHM_2027.venue}. {BHM_2027.description}
+              </p>
+              <p className="mb-6 text-sm text-amber-100/80">
+                {BHM_2027.tbaNote} Details at{' '}
+                <a
+                  href={BHM_2027.siteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200"
+                >
+                  {BHM_2027.siteLabel}
+                  <NewTab />
+                </a>
+                .
               </p>
 
               <div className="mb-6 rounded-xl border border-surface bg-black/60 p-4">
@@ -248,6 +261,15 @@ export default function EventSpotlightSection() {
                 className="w-full flex-1 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-3 text-center text-sm font-bold text-black shadow-lg transition-transform hover:scale-[1.02] sm:w-auto"
               >
                 RSVP for the Summit →
+                <NewTab />
+              </a>
+              <a
+                href={BHM_2027.siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-sm font-bold text-amber-300 transition-colors hover:bg-amber-500/20 sm:w-auto"
+              >
+                Website
                 <NewTab />
               </a>
               <a
