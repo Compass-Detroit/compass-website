@@ -724,6 +724,7 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center justify-center gap-8">
             {[
               'Google',
+              'Gilbert Family Foundation',
               'IBM',
               'DTE Energy',
               'Little Caesars',

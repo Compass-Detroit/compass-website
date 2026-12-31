@@ -23,6 +23,8 @@ import AutomationWorkz from '@/assets/images/sponsors/Automation_Workz.webp'
 
 import DTELogo from '@/assets/images/sponsors/spo-dte-logo.webp'
 import LittleCaesars from '@/assets/images/sponsors/Little_Caesars.webp'
+import GeneralMotorsLogo from '@/assets/images/sponsors/General_Motors.svg'
+import GilbertFamilyFoundationLogo from '@/assets/images/sponsors/Gilbert_Family_Foundation.webp'
 import GoogleLogo from '@/assets/images/sponsors/Google_logo.webp'
 import IBMLogo from '@/assets/images/sponsors/IBM_logo.webp'
 
@@ -69,7 +71,13 @@ const communityPartners = [
 
 const corporatePartners = [
   { name: 'DTE Energy', logo: DTELogo, url: 'https://www.dteenergy.com/' },
-  { name: 'General Motors', logo: null, url: 'https://www.gm.com/' },
+  {
+    name: 'General Motors',
+    logo: GeneralMotorsLogo,
+    // Black mark: needs a light tile
+    logoOnLight: true,
+    url: 'https://www.gm.com/',
+  },
   {
     name: 'Little Caesars',
     logo: LittleCaesars,
@@ -77,6 +85,13 @@ const corporatePartners = [
   },
   { name: 'Google', logo: GoogleLogo, url: 'https://google.com/' },
   { name: 'IBM', logo: IBMLogo, url: 'https://www.ibm.com/' },
+  {
+    name: 'Gilbert Family Foundation',
+    logo: GilbertFamilyFoundationLogo,
+    // Black lettering: needs a light tile
+    logoOnLight: true,
+    url: 'https://gilbertfamilyfoundation.org/',
+  },
 ]
 // Animated counter hook
 function useCounter(target, duration = 1600) {
@@ -496,9 +511,9 @@ export default function ImpactReportPage() {
           </div>
 
           <h3 className="mb-6 mt-16 text-center text-2xl font-bold tracking-tight">
-            Corporate Partners
+            Corporate &amp; Foundation Partners
           </h3>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {corporatePartners.map((org) => {
               const content = (
                 <>
@@ -506,7 +521,9 @@ export default function ImpactReportPage() {
                     <img
                       src={org.logo}
                       alt={org.name}
-                      className="h-12 w-auto object-contain opacity-80 transition-opacity group-hover:opacity-100"
+                      className={`h-12 w-auto object-contain opacity-80 transition-opacity group-hover:opacity-100 ${
+                        org.logoOnLight ? 'rounded-lg bg-white px-2 py-1' : ''
+                      }`}
                     />
                   ) : (
                     <div className="flex size-12 items-center justify-center rounded-lg bg-primary/10 text-xl font-bold text-primary">

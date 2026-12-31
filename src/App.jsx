@@ -13,7 +13,6 @@ import WebVitalsOverlay from '@/components/WebVitalsOverlay'
 
 // Each page loads on first visit, so the initial download only carries the
 // shell (theme, router, navbar) and the page being opened.
-const Home = lazy(() => import('@/pages/Home'))
 const CareersHub = lazy(() => import('@/pages/CareersHub'))
 const ConnectionsPage = lazy(() => import('@/pages/connections'))
 const MediaPage = lazy(() => import('@/pages/media'))
@@ -156,7 +155,6 @@ function App() {
                 <Route path="/members" element={<MemberDirectoryPage />} />
 
                 {/* Legacy routes (existing pages still accessible) */}
-                <Route path="/legacy" element={<Home />} />
                 <Route path="/careers-hub" element={<CareersHub />} />
                 <Route path="/connections" element={<ConnectionsPage />} />
                 <Route path="/media" element={<MediaPage />} />
