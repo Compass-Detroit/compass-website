@@ -11,7 +11,7 @@ const API_VERSION = 'v2024-01-01'
 
 export const SANITY_PROJECTS = {
   lhm2026: {
-    label: 'LHM Innovation Summit 2026',
+    label: 'Detroit LHM Innovation Summit 2026',
     projectId: 'd1h6cagq',
     dataset: 'production',
     studio: 'https://github.com/Compass-Detroit/mishpe26/tree/main/studio',

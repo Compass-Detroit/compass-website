@@ -22,8 +22,8 @@ export const EVENTS_2027 = [
   },
   {
     id: 'iwd-2027',
-    name: "International Women's Day Innovation Summit 2027",
-    shortName: 'IWD Innovation Summit',
+    name: "Detroit International Women's Day Innovation Summit 2027",
+    shortName: 'Detroit IWD Innovation Summit',
     type: 'Innovation Summit',
     start: '2027-03-20',
     end: '2027-03-20',
@@ -53,9 +53,22 @@ export const EVENTS_2027 = [
     desc: 'Teams use AI and open-source tech to build a working proof of concept that modernizes a Michigan industry, from manufacturing to agriculture to mobility.',
   },
   {
+    id: 'pride-2027',
+    name: 'Detroit Pride Innovation Summit 2027',
+    shortName: 'Detroit Pride Innovation Summit',
+    type: 'Innovation Summit',
+    month: 'JUN',
+    dateLabel: 'June 2027 · Date TBA',
+    location: 'Detroit, MI',
+    shortLocation: 'Detroit',
+    status: 'Date TBA',
+    stages: ['engage', 'connect'],
+    desc: 'LGBTQ+ leaders, technologists and allies in tech. June date and venue to be announced.',
+  },
+  {
     id: 'lhm-2027',
-    name: 'Latin Heritage Month Innovation Summit 2027',
-    shortName: 'LHM Innovation Summit',
+    name: 'Detroit Latin Heritage Month Innovation Summit 2027',
+    shortName: 'Detroit LHM Innovation Summit',
     type: 'Innovation Summit',
     month: 'TBA',
     dateLabel: 'Date TBA',
@@ -123,8 +136,8 @@ export function isUpcoming2027(ev, now = new Date()) {
 
 const byId = Object.fromEntries(EVENTS_2027.map((ev) => [ev.id, ev]))
 
-// One calendar entry per day; times are Detroit local. Undated events (LHM)
-// stay off the calendar until they have a date.
+// One calendar entry per day; times are Detroit local. Undated events (Pride,
+// LHM) stay off the calendar until they have a date.
 const day = (id, { date, time, start, end, category, name, desc }) => {
   const ev = byId[id]
   return {

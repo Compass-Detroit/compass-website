@@ -1,7 +1,7 @@
 export const communityPhotos = [
   {
     src: '/assets/gallery/iwd25/IMG_1366.jpg',
-    alt: 'Community gathering at IWD Innovation Summit 2025',
+    alt: 'Community gathering at Detroit IWD Innovation Summit 2025',
   },
   {
     src: '/assets/gallery/devfest25/Student pictures/IMG_0558.jpg',
@@ -13,7 +13,7 @@ export const communityPhotos = [
   },
   {
     src: '/assets/gallery/iwd26/iwd26-group-01.jpeg',
-    alt: 'IWD Innovation Summit 2026 group photo',
+    alt: 'Detroit IWD Innovation Summit 2026 group photo',
   },
   {
     src: '/assets/gallery/devfest25/Student pictures/IMG_0600.jpg',
@@ -100,7 +100,7 @@ export const devCollaborationPhotos = [
 export const womenInTechPhotos = [
   {
     src: '/assets/gallery/iwd25/IMG_1422.jpg',
-    alt: 'Women tech leaders at IWD Summit',
+    alt: 'Women tech leaders at Detroit IWD Summit',
   },
   {
     src: '/assets/gallery/iwd25/IMG_1424.jpg',
@@ -108,7 +108,7 @@ export const womenInTechPhotos = [
   },
   {
     src: '/assets/gallery/iwd25/IMG_1437.jpg',
-    alt: 'IWD Innovation Summit workshop',
+    alt: 'Detroit IWD Innovation Summit workshop',
   },
   {
     src: '/assets/gallery/iwd26/iwd26-group-05.jpeg',

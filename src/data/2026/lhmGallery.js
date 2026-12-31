@@ -72,7 +72,7 @@ export const LHM_CATALOG_PHOTOS = LHM_PHOTOS.map(
   ({ id, src, alt, session }, i) => ({
     id,
     src,
-    title: `${session.short ?? 'LHM Innovation Summit 2026'} — ${alt}`,
+    title: `${session.short ?? 'Detroit LHM Innovation Summit 2026'} — ${alt}`,
     category: 'LHM Summit 2026',
     folder: 'lhm26',
     featured: i === 0,

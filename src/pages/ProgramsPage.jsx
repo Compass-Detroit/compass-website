@@ -7,6 +7,8 @@ import {
   devfestPhotos,
   careerMentorshipPhotos,
 } from '@/data/galleryPhotos'
+import { DEVFEST_2026 } from '@/data/2026/devfest'
+import { DEVFEST_PROGRAM_STATS } from '@/data/2026/devfestProgram'
 import MiniCarousel from '@/components/ui/MiniCarousel'
 
 const programs = [
@@ -21,7 +23,7 @@ const programs = [
       'Resume reviews and on-site interview opportunities',
       'Cultural celebration and community recognition',
     ],
-    impact: '600+ Navigators served across 3 summits annually',
+    impact: '600+ Navigators served across 4 summits annually',
   },
   {
     title: 'Hack Michigan',
@@ -47,7 +49,7 @@ const programs = [
       'Career pathways workshops and networking',
       'Co-produced with GDG Detroit and regional chapters',
     ],
-    impact: '500+ attendees, 30+ speakers, 8 tracks',
+    impact: `${DEVFEST_2026.attendees} attendees, ${DEVFEST_PROGRAM_STATS.speakers} speakers and ${DEVFEST_PROGRAM_STATS.tracks} tracks in 2026`,
   },
   {
     title: 'Career Pathways',

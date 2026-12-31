@@ -260,7 +260,7 @@ const PLACEHOLDER_EVENTS = [
     desc: 'Resume workshop — fall hiring season prep.',
   },
   {
-    name: 'Latin Heritage Month Innovation Summit',
+    name: 'Detroit Latin Heritage Month Innovation Summit',
     date: '2026-09-19',
     time: '8:00 AM - 6:00 PM',
     location: 'WSU Anderson Engineering Building',

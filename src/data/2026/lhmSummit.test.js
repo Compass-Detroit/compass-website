@@ -52,7 +52,7 @@ describe('LHM Summit 2026 data', () => {
 
   it('tags registry sessions with the summit name', () => {
     const profile = getSpeakerBySlug('andre-arbelaez')
-    expect(profile.sessions[0].event).toBe('LHM Innovation Summit')
+    expect(profile.sessions[0].event).toBe('Detroit LHM Innovation Summit')
   })
 })
 

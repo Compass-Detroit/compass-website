@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import SiteLayout from '@/layouts/SiteLayout'
+import BhmSummitRecap from '@/components/events/BhmSummitRecap'
 import LhmSummitRecap from '@/components/events/LhmSummitRecap'
 import {
+  EVENT_TOTALS,
   EVENT_TYPES,
   previousEvents,
   getAvailableYears,
@@ -112,18 +114,6 @@ export default function PreviousEventsPage() {
   const [selectedYear, setSelectedYear] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
 
-  // Aggregate stats
-  const totalEvents = previousEvents.length
-  const totalSpeakers = previousEvents.reduce(
-    (acc, event) => acc + (event.speakers || 0),
-    0
-  )
-  const totalSessions = previousEvents.reduce(
-    (acc, event) => acc + (event.sessions || 0),
-    0
-  )
-  const yearsActive = availableYears.length
-
   return (
     <SiteLayout>
       {/* Hero Section */}
@@ -155,10 +145,10 @@ export default function PreviousEventsPage() {
               style={{ '--stagger': 1 }}
             >
               <div className="text-3xl font-bold text-theme-primary mb-1">
-                {totalSpeakers}+
+                {EVENT_TOTALS.speakers}+
               </div>
               <div className="text-sm text-gray-500 uppercase tracking-wider font-semibold">
-                Total Speakers
+                Speaker Appearances
               </div>
             </div>
             <div
@@ -166,7 +156,7 @@ export default function PreviousEventsPage() {
               style={{ '--stagger': 2 }}
             >
               <div className="text-3xl font-bold text-theme-primary mb-1">
-                {totalSessions}+
+                {EVENT_TOTALS.sessions}+
               </div>
               <div className="text-sm text-gray-500 uppercase tracking-wider font-semibold">
                 Total Sessions
@@ -177,7 +167,7 @@ export default function PreviousEventsPage() {
               style={{ '--stagger': 3 }}
             >
               <div className="text-3xl font-bold text-theme-primary mb-1">
-                {totalEvents}
+                {EVENT_TOTALS.events}
               </div>
               <div className="text-sm text-gray-500 uppercase tracking-wider font-semibold">
                 Major Events
@@ -188,7 +178,7 @@ export default function PreviousEventsPage() {
               style={{ '--stagger': 4 }}
             >
               <div className="text-3xl font-bold text-theme-primary mb-1">
-                {yearsActive}
+                {EVENT_TOTALS.years}
               </div>
               <div className="text-sm text-gray-500 uppercase tracking-wider font-semibold">
                 Years Active
@@ -247,7 +237,7 @@ export default function PreviousEventsPage() {
                 }`}
               >
                 {renderTypeIcon(EVENT_TYPES[type]?.icon)}
-                {EVENT_TYPES[type]?.label}
+                {EVENT_TYPES[type]?.shortLabel}
               </button>
             ))}
           </div>
@@ -288,6 +278,11 @@ export default function PreviousEventsPage() {
       {(filterType === 'all' || filterType === 'lhm') &&
         (selectedYear === 'all' || selectedYear === '2026') && (
           <LhmSummitRecap />
+        )}
+
+      {(filterType === 'all' || filterType === 'bhm') &&
+        (selectedYear === 'all' || selectedYear === '2026') && (
+          <BhmSummitRecap />
         )}
 
       {/* Timeline Section */}
@@ -414,7 +409,7 @@ export default function PreviousEventsPage() {
                               <div className="grid grid-cols-3 gap-2 border-y border-surface py-3 mb-6">
                                 <div className="text-center">
                                   <div className="text-lg font-bold text-theme-primary">
-                                    {event.speakersLabel ?? event.speakers}
+                                    {event.speakers}
                                   </div>
                                   <div className="text-[10px] uppercase tracking-wider text-gray-500 font-semibold">
                                     Speakers
@@ -430,10 +425,14 @@ export default function PreviousEventsPage() {
                                 </div>
                                 <div className="text-center">
                                   <div className="text-lg font-bold text-theme-primary">
-                                    {event.attendees}
+                                    {event.attendees ?? event.tracks}
                                   </div>
                                   <div className="text-[10px] uppercase tracking-wider text-gray-500 font-semibold">
-                                    Attendees
+                                    {event.attendees
+                                      ? 'Attendees'
+                                      : event.tracks === 1
+                                        ? 'Track'
+                                        : 'Tracks'}
                                   </div>
                                 </div>
                               </div>

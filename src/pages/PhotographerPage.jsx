@@ -138,8 +138,8 @@ const PhotographerPage = () => {
               <p>
                 Their work with COMPASS Detroit has been nothing short of
                 extraordinary — bringing tremendous energy and artistry to our
-                IWD Innovation Summit, capturing the spirit of hundreds of
-                attendees, speakers, and community leaders.
+                Detroit IWD Innovation Summit, capturing the spirit of hundreds
+                of attendees, speakers, and community leaders.
               </p>
             </div>
 
@@ -186,7 +186,7 @@ const PhotographerPage = () => {
         <div className="mx-auto max-w-[1200px] px-6 py-16">
           <div className="mb-12">
             <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-primary">
-              IWD Summit Photography
+              Detroit IWD Summit Photography
             </span>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-theme-primary md:text-4xl">
               Moments that matter
@@ -201,7 +201,7 @@ const PhotographerPage = () => {
               >
                 <img
                   src={src}
-                  alt={`IWD Summit ${idx + 1}`}
+                  alt={`Detroit IWD Summit ${idx + 1}`}
                   className="size-full object-cover img-zoom"
                   loading="lazy"
                 />

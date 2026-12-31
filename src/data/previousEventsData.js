@@ -8,12 +8,42 @@ import { DEVFEST_PROGRAM_STATS } from '@/data/2026/devfestProgram'
 import { DEVFEST_ARCHIVE_PATH } from '@/data/2026/devfestGallery'
 
 export const EVENT_TYPES = {
-  devfest: { label: 'Michigan DevFest', color: 'blue', icon: 'mic' },
-  iwd: { label: 'IWD Innovation Summit', color: 'purple', icon: 'heart' },
-  bhm: { label: 'BHM Innovation Summit', color: 'orange', icon: 'fist' },
-  pride: { label: 'Pride Innovation Summit', color: 'rose', icon: 'sparkle' },
-  lhm: { label: 'LHM Innovation Summit', color: 'amber', icon: 'sun' },
-  hackathon: { label: 'Hack Michigan', color: 'emerald', icon: 'code' },
+  devfest: {
+    label: 'Michigan DevFest',
+    shortLabel: 'DevFest',
+    color: 'blue',
+    icon: 'mic',
+  },
+  iwd: {
+    label: 'Detroit IWD Innovation Summit',
+    shortLabel: 'IWD Summit',
+    color: 'purple',
+    icon: 'heart',
+  },
+  bhm: {
+    label: 'Detroit BHM Innovation Summit',
+    shortLabel: 'BHM Summit',
+    color: 'orange',
+    icon: 'fist',
+  },
+  pride: {
+    label: 'Detroit Pride Innovation Summit',
+    shortLabel: 'Pride Summit',
+    color: 'rose',
+    icon: 'sparkle',
+  },
+  lhm: {
+    label: 'Detroit LHM Innovation Summit',
+    shortLabel: 'LHM Summit',
+    color: 'amber',
+    icon: 'sun',
+  },
+  hackathon: {
+    label: 'Hack Michigan',
+    shortLabel: 'Hack Michigan',
+    color: 'emerald',
+    icon: 'code',
+  },
 }
 
 const allEvents = [
@@ -26,8 +56,8 @@ const allEvents = [
     endDate: '2026-11-14',
     location: `${DEVFEST_2026.venue}, Detroit`,
     speakers: DEVFEST_PROGRAM_STATS.speakers,
-    speakersLabel: String(DEVFEST_PROGRAM_STATS.speakers),
-    tracks: String(DEVFEST_PROGRAM_STATS.tracks),
+    sessions: DEVFEST_PROGRAM_STATS.talks + DEVFEST_PROGRAM_STATS.workshops,
+    tracks: DEVFEST_PROGRAM_STATS.tracks,
     attendees: DEVFEST_2026.attendees,
     hasSpeakerData: true,
     recapPath: DEVFEST_ARCHIVE_PATH,
@@ -49,9 +79,24 @@ const allEvents = [
     attendees: '20+ orgs',
     recapAnchor: 'lhm-recap',
     description:
-      'Our first Latin Heritage Month Innovation Summit at Wayne State — talks on AI, accessibility and Hispanic leadership in tech, a SHPE Detroit lunch talk, an industry panel, Engineering Lotería, and a fiesta.',
+      'Our first Detroit Latin Heritage Month Innovation Summit at Wayne State — talks on AI, accessibility and Hispanic leadership in tech, a SHPE Detroit lunch talk, an industry panel, Engineering Lotería, and a fiesta.',
     externalUrl: LHM_EVENT.url,
     photoCategory: 'LHM Summit 2026',
+  },
+  {
+    year: 2026,
+    type: 'pride',
+    name: 'Detroit Pride Innovation Summit 2026',
+    date: 'June 20, 2026',
+    endDate: '2026-06-20',
+    location: 'IBM Detroit, 500 Woodward Ave',
+    speakers: 17,
+    // Talks and the panel; opening remarks are not counted
+    sessions: 11,
+    tracks: 1,
+    description:
+      'A day for LGBTQ+ innovators and allies at IBM Detroit: talks on AI fluency, local AI models, web accessibility and digital archiving, a hands-on portfolio workshop, and a panel of Detroit founders and creatives.',
+    externalUrl: 'https://www.detroitpridesummit.com/',
   },
   {
     year: 2026,
@@ -72,25 +117,25 @@ const allEvents = [
   {
     year: 2026,
     type: 'iwd',
-    name: 'IWD Innovation Summit 2026',
-    date: 'March 2026',
-    location: 'Google Detroit',
+    name: 'Detroit IWD Innovation Summit 2026',
+    date: 'March 28, 2026',
+    location: 'Little Caesars Global Resource Center, Detroit',
     speakers: 40,
     sessions: 32,
     tracks: 8,
     attendees: '250+',
     hasSpeakerData: true,
     description:
-      "Detroit International Women's Day Innovation Summit at Google Detroit with complimentary professional headshots by Heart of the City Photography.",
+      "Detroit International Women's Day Innovation Summit at Little Caesars Global Resource Center with complimentary professional headshots by Heart of the City Photography.",
     externalUrl: 'https://iwdsummit.com',
     photoCategory: 'IWD Summit 2026',
   },
   {
     year: 2026,
     type: 'bhm',
-    name: 'BHM Innovation Summit 2026',
-    date: 'February 2026',
-    location: 'Detroit, MI',
+    name: 'Detroit BHM Innovation Summit 2026',
+    date: 'February 28, 2026',
+    location: 'DTE Energy, Detroit',
     speakers: 35,
     sessions: 25,
     tracks: 5,
@@ -121,7 +166,7 @@ const allEvents = [
   {
     year: 2025,
     type: 'iwd',
-    name: 'IWD Innovation Summit 2025',
+    name: 'Detroit IWD Innovation Summit 2025',
     date: 'March 2025',
     location: 'Google Detroit',
     speakers: 40,
@@ -137,7 +182,7 @@ const allEvents = [
   {
     year: 2025,
     type: 'bhm',
-    name: 'BHM Innovation Summit 2025',
+    name: 'Detroit BHM Innovation Summit 2025',
     date: 'February 2025',
     location: 'Detroit, MI',
     speakers: 30,
@@ -170,7 +215,7 @@ const allEvents = [
   {
     year: 2024,
     type: 'iwd',
-    name: 'IWD Innovation Summit 2024',
+    name: 'Detroit IWD Innovation Summit 2024',
     date: 'March 2024',
     location: 'Google Detroit',
     speakers: 25,
@@ -185,7 +230,7 @@ const allEvents = [
   {
     year: 2024,
     type: 'bhm',
-    name: 'BHM Innovation Summit 2024',
+    name: 'Detroit BHM Innovation Summit 2024',
     date: 'February 2024',
     location: 'Detroit, MI',
     speakers: 20,
@@ -220,6 +265,28 @@ const isPast = ({ endDate }) =>
   !endDate || new Date(`${endDate}T23:59:59`) < new Date()
 
 export const previousEvents = allEvents.filter(isPast)
+
+const sum = (key) => previousEvents.reduce((n, e) => n + (e[key] ?? 0), 0)
+
+/**
+ * Archive totals, the single source for site-wide event numbers. Speakers are
+ * counted once per event, so people who return count again (the speakers
+ * directory shows unique people).
+ */
+export const EVENT_TOTALS = {
+  events: previousEvents.length,
+  speakers: sum('speakers'),
+  sessions: sum('sessions'),
+  years: new Set(previousEvents.map((e) => e.year)).size,
+}
+
+/** Card stats for the latest edition of an event type (newest listed first). */
+export const getLatestStats = (type) => {
+  const { speakers, sessions, attendees, tracks } = previousEvents.find(
+    (e) => e.type === type
+  )
+  return { speakers, sessions, attendees, tracks }
+}
 
 export const getEventsByYear = (year) =>
   previousEvents.filter((e) => e.year === year)
