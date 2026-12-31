@@ -8,6 +8,7 @@ import {
   DEVFEST_ARCHIVE_PATH,
   DEVFEST_PHOTOGRAPHER,
 } from '@/data/2026/devfestGallery'
+import { BHM_2026, BHM_SPOTLIGHT_PHOTOS } from '@/data/2026/bhmGallery'
 import {
   BHM_2027,
   COMPASS_SIGNUP_URL,
@@ -23,6 +24,8 @@ const stripPhotos = [
   DEVFEST_HACKATHON_PHOTOS[1],
   DEVFEST_CONFERENCE_PHOTOS[2],
 ]
+
+const [bhmLeadPhoto, ...bhmStripPhotos] = BHM_SPOTLIGHT_PHOTOS
 
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>
 
@@ -53,7 +56,7 @@ export default function EventSpotlightSection() {
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
           {/* Michigan DevFest 2026 — just wrapped */}
           <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#CD7F32]/50 bg-gradient-to-br from-blue-950 via-blue-900 to-black shadow-2xl transition-[border-color,box-shadow] duration-300 hover:border-[#FFD700]/60 hover:shadow-[#FFD700]/10">
             <div>
@@ -161,99 +164,143 @@ export default function EventSpotlightSection() {
           </article>
 
           {/* BHM Innovation Summit 2027 — up next */}
-          <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-950/60 via-stone-950 to-black p-8 shadow-2xl transition-[border-color,box-shadow] duration-300 hover:border-amber-400/60 hover:shadow-amber-500/10">
-            <div className="absolute right-0 top-0 size-32 bg-amber-500/10 blur-2xl transition-colors group-hover:bg-amber-500/20" />
-
+          <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-950/60 via-stone-950 to-black shadow-2xl transition-[border-color,box-shadow] duration-300 hover:border-amber-400/60 hover:shadow-amber-500/10">
             <div>
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <span className="rounded-full border border-amber-400/30 bg-amber-500/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                  {BHM_2027.shortDateLabel} · Greektown
-                </span>
-                <span className="rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1 text-[11px] font-bold text-emerald-300 motion-safe:animate-pulse">
-                  Up Next — RSVP Open
-                </span>
-              </div>
-
-              <h3 className="mb-3 text-3xl font-black tracking-tight text-white transition-colors group-hover:text-amber-200">
-                {BHM_2027.name}
-              </h3>
-
-              <p className="mb-2 text-sm font-semibold text-amber-200">
-                {BHM_2027.dateLabel} · {BHM_2027.timeLabel}
-              </p>
-              <p className="mb-2 text-sm leading-relaxed text-gray-300">
-                {BHM_2027.host} at the {BHM_2027.venue}. {BHM_2027.description}
-              </p>
-              <p className="mb-6 text-sm text-amber-100/80">
-                {BHM_2027.tbaNote} Details at{' '}
-                <a
-                  href={BHM_2027.siteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200"
-                >
-                  {BHM_2027.siteLabel}
+              <a
+                href={BHM_2026.albumUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative block aspect-[16/9] overflow-hidden"
+              >
+                <img
+                  src={bhmLeadPhoto.src}
+                  alt={bhmLeadPhoto.alt}
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-transparent" />
+                <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                  <FaCamera aria-hidden="true" /> 2026 summit at{' '}
+                  {BHM_2026.venue}
+                  <span className="sr-only">: all photos</span>
                   <NewTab />
-                </a>
-                .
-              </p>
+                </span>
+              </a>
 
-              <div className="mb-6 rounded-xl border border-surface bg-black/60 p-4">
-                <div className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400">
-                  With
+              <div className="px-8 pt-6">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <span className="rounded-full border border-amber-400/30 bg-amber-500/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                    {BHM_2027.shortDateLabel} · Greektown
+                  </span>
+                  <span className="rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1 text-[11px] font-bold text-emerald-300 motion-safe:animate-pulse">
+                    Up Next — RSVP Open
+                  </span>
                 </div>
-                <ul className="flex flex-wrap gap-2 text-xs font-medium text-gray-300">
-                  {BHM_2027.partners.map((partner) => (
+
+                <h3 className="mb-3 text-3xl font-black tracking-tight text-white transition-colors group-hover:text-amber-200">
+                  {BHM_2027.name}
+                </h3>
+
+                <p className="mb-2 text-sm font-semibold text-amber-200">
+                  {BHM_2027.dateLabel} · {BHM_2027.timeLabel}
+                </p>
+                <p className="mb-2 text-sm leading-relaxed text-gray-300">
+                  {BHM_2027.host} at the {BHM_2027.venue}.{' '}
+                  {BHM_2027.description}
+                </p>
+                <p className="mb-6 text-sm text-amber-100/80">
+                  {BHM_2027.tbaNote} Details at{' '}
+                  <a
+                    href={BHM_2027.siteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200"
+                  >
+                    {BHM_2027.siteLabel}
+                    <NewTab />
+                  </a>
+                  .
+                </p>
+
+                <ul className="mb-6 grid grid-cols-2 gap-2">
+                  {bhmStripPhotos.map((p) => (
                     <li
-                      key={partner}
-                      className="rounded-md bg-white/10 px-2.5 py-1"
+                      key={p.id}
+                      className="aspect-[16/9] overflow-hidden rounded-lg"
                     >
-                      {partner}
+                      <img
+                        src={p.thumb}
+                        alt={p.alt}
+                        width="800"
+                        height="450"
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover"
+                      />
                     </li>
                   ))}
                 </ul>
-              </div>
 
-              {/* Call for speakers + Compass sign-up */}
-              <div className="mb-6 grid gap-3 sm:grid-cols-2">
-                <a
-                  href={BHM_2027.callForSpeakersUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-4 transition-colors hover:border-amber-400/60 hover:bg-amber-500/15"
-                >
-                  <span className="block text-xs font-bold uppercase tracking-wider text-amber-300">
-                    Call for Speakers
-                  </span>
-                  <span className="mt-1 block text-sm font-bold text-white">
-                    Submit your session →
-                  </span>
-                  <span className="mt-1 block text-xs text-gray-400">
-                    Talks, workshops and panels for the summit.
-                  </span>
-                  <NewTab />
-                </a>
-                <a
-                  href={COMPASS_SIGNUP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-4 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/15"
-                >
-                  <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
-                    Join Compass
-                  </span>
-                  <span className="mt-1 block text-sm font-bold text-white">
-                    Sign up for 2027 →
-                  </span>
-                  <span className="mt-1 block text-xs text-gray-400">
-                    Hear first about events, volunteering and programs.
-                  </span>
-                  <NewTab />
-                </a>
+                <div className="mb-6 rounded-xl border border-surface bg-black/60 p-4">
+                  <div className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400">
+                    With
+                  </div>
+                  <ul className="flex flex-wrap gap-2 text-xs font-medium text-gray-300">
+                    {BHM_2027.partners.map((partner) => (
+                      <li
+                        key={partner}
+                        className="rounded-md bg-white/10 px-2.5 py-1"
+                      >
+                        {partner}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Call for speakers + Compass sign-up */}
+                <div className="mb-6 grid gap-3 sm:grid-cols-2">
+                  <a
+                    href={BHM_2027.callForSpeakersUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-4 transition-colors hover:border-amber-400/60 hover:bg-amber-500/15"
+                  >
+                    <span className="block text-xs font-bold uppercase tracking-wider text-amber-300">
+                      Call for Speakers
+                    </span>
+                    <span className="mt-1 block text-sm font-bold text-white">
+                      Submit your session →
+                    </span>
+                    <span className="mt-1 block text-xs text-gray-400">
+                      Talks, workshops and panels for the summit.
+                    </span>
+                    <NewTab />
+                  </a>
+                  <a
+                    href={COMPASS_SIGNUP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-4 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/15"
+                  >
+                    <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
+                      Join Compass
+                    </span>
+                    <span className="mt-1 block text-sm font-bold text-white">
+                      Sign up for 2027 →
+                    </span>
+                    <span className="mt-1 block text-xs text-gray-400">
+                      Hear first about events, volunteering and programs.
+                    </span>
+                    <NewTab />
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div className="flex flex-col items-center gap-3 border-t border-surface pt-4 sm:flex-row">
+            <div className="flex flex-col items-center gap-3 border-t border-surface px-8 py-6 sm:flex-row">
               <a
                 href={BHM_2027.rsvpUrl}
                 target="_blank"

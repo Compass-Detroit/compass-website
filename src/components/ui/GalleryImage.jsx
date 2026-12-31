@@ -2,7 +2,7 @@ import PropTypes from 'prop-types'
 
 const GALLERY = '/assets/gallery/'
 // Folders already published at web sizes (see scripts/make-gallery-web.py)
-const SKIP = ['lhm26/']
+const SKIP = ['lhm26/', 'bhm26/']
 
 /**
  * Web-sized copies of a gallery original, built by

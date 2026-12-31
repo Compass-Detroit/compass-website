@@ -3,18 +3,17 @@ import {
   devfestPhotos,
   womenInTechPhotos,
   hackathonPhotos,
-  innovationSummitPhotos,
 } from '@/data/galleryPhotos'
 import MiniCarousel from '@/components/ui/MiniCarousel'
 import { DEVFEST_PROGRAM_STATS } from '@/data/2026/devfestProgram'
 import { DEVFEST_2026 } from '@/data/2026/devfest'
+import { BHM_HERO_PHOTOS, BHM_SPOTLIGHT_PHOTOS } from '@/data/2026/bhmGallery'
 import { BHM_2027 } from '@/data/2027/bhmSummit'
 
 const eventSites = [
   {
     name: 'Michigan DevFest',
     url: 'https://midevfest.com',
-    accent: 'bg-blue-500/10 text-blue-400',
     tag: '12th Annual',
     description: `Michigan's premier developer conference: AI Hackathon Nov 13, then ${DEVFEST_PROGRAM_STATS.speakers} speakers across ${DEVFEST_PROGRAM_STATS.tracks} tracks on Nov 14`,
     date: `${DEVFEST_2026.dateLabel} · ${DEVFEST_2026.attendees} Attendees`,
@@ -22,9 +21,8 @@ const eventSites = [
     live: true,
   },
   {
-    name: 'IWD Innovation Summit',
+    name: 'Detroit IWD Innovation Summit',
     url: 'https://iwdsummit.com',
-    accent: 'bg-purple-500/10 text-purple-400',
     tag: '4th Annual',
     description:
       "International Women's Day celebration with 8 tracks and 120+ companies",
@@ -35,7 +33,6 @@ const eventSites = [
   {
     name: 'Detroit Pride Innovation Summit',
     url: 'https://www.detroitpridesummit.com/',
-    accent: 'bg-amber-500/10 text-amber-400',
     tag: '2nd Annual',
     description:
       "Celebrating LGBTQ+ leaders, technologists, and allies in Michigan's tech ecosystem",
@@ -45,20 +42,18 @@ const eventSites = [
     live: true,
   },
   {
-    name: 'BHM Innovation Summit',
+    name: 'Detroit BHM Innovation Summit',
     url: BHM_2027.siteUrl,
-    accent: 'bg-orange-500/10 text-orange-400',
     tag: '4th Annual',
     description:
       'Celebrating Black excellence in technology with keynotes, panels, and networking focused on career advancement',
     date: 'February 2026 · Detroit, MI',
-    photos: innovationSummitPhotos,
+    photos: [...BHM_HERO_PHOTOS, ...BHM_SPOTLIGHT_PHOTOS],
     live: true,
   },
   {
     name: 'AI Hackathon',
     url: 'http://ibm.biz/agentic-ai-hackathon',
-    accent: 'bg-cyan-500/10 text-cyan-400',
     tag: '2nd Annual',
     description:
       'Hands-on agentic AI hackathon building real-world solutions with IBM and partners',
@@ -69,7 +64,6 @@ const eventSites = [
   {
     name: 'Hack Michigan',
     url: 'https://www.hackmichigan.com/',
-    accent: 'bg-emerald-500/10 text-emerald-400',
     tag: 'Inaugural · 2026',
     description:
       'Our first Hack Michigan: 48 hours of AI proofs of concept for Michigan industries, powered by IBM & Google',
@@ -121,9 +115,7 @@ export default function EventWebsitesGallery() {
                   </div>
                 )}
                 {/* Tag pill */}
-                <span
-                  className={`absolute right-2 top-2 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm ${event.accent}`}
-                >
+                <span className="absolute right-2 top-2 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
                   {event.tag}
                 </span>
               </div>

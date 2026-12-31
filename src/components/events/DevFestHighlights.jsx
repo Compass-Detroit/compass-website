@@ -10,7 +10,6 @@ import {
 } from '@/data/2026/devfestGallery'
 
 // One reel across both days: hackers first, then talks and community.
-// The BHM hero above uses conference photos 0, 2 and 6, so skip those here
 const HIGHLIGHTS = [
   DEVFEST_HACKATHON_PHOTOS[0],
   DEVFEST_HACKATHON_PHOTOS[1],
