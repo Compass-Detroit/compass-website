@@ -58,7 +58,7 @@ const pathways = [
       'Participate in Hack Michigan and Michigan DevFest',
       'Access career workshops, resume reviews, and mock interviews',
       'Connect with employers actively hiring diverse talent',
-      'Join our community of 2,200+ tech professionals',
+      'Join our community of 5,000+ tech professionals',
     ],
     cta: 'Become a Navigator',
     ctaHref: 'mailto:jritten@compass-detroit.com?subject=Become a Navigator',

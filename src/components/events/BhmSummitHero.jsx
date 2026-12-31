@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { FaCamera } from 'react-icons/fa6'
 import ArrowRightIcon from '@/components/ui/ArrowRightIcon'
 import {
@@ -6,11 +5,7 @@ import {
   COMPASS_SIGNUP_URL,
   bhm2027CalendarUrl,
 } from '@/data/2027/bhmSummit'
-import {
-  DEVFEST_ARCHIVE_PATH,
-  DEVFEST_CONFERENCE_PHOTOS,
-  DEVFEST_PHOTOGRAPHER,
-} from '@/data/2026/devfestGallery'
+import { BHM_2026, BHM_HERO_PHOTOS } from '@/data/2026/bhmGallery'
 
 const DAY_MS = 86_400_000
 
@@ -18,13 +13,6 @@ const DAY_MS = 86_400_000
 // hours is fine for "N days to go"
 const daysLeft = () =>
   Math.ceil((new Date(BHM_2027.startsAt).getTime() - Date.now()) / DAY_MS)
-
-// Same hotel as DevFest: show the rooms people will walk back into
-const VENUE_PHOTOS = [
-  DEVFEST_CONFERENCE_PHOTOS[0],
-  DEVFEST_CONFERENCE_PHOTOS[2],
-  DEVFEST_CONFERENCE_PHOTOS[6],
-]
 
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>
 
@@ -172,8 +160,8 @@ export default function BhmSummitHero() {
         </div>
 
         <figure>
-          <ul className="grid grid-cols-2 gap-3" aria-hidden="true">
-            {VENUE_PHOTOS.map((p, i) => (
+          <ul className="grid grid-cols-2 gap-3">
+            {BHM_HERO_PHOTOS.map((p, i) => (
               <li
                 key={p.id}
                 className={`overflow-hidden rounded-2xl border border-white/10 ${
@@ -182,7 +170,7 @@ export default function BhmSummitHero() {
               >
                 <img
                   src={i === 0 ? p.src : p.thumb}
-                  alt=""
+                  alt={p.alt}
                   width={i === 0 ? 1280 : 800}
                   height={i === 0 ? 720 : 600}
                   loading={i === 0 ? 'eager' : 'lazy'}
@@ -194,16 +182,17 @@ export default function BhmSummitHero() {
           </ul>
           <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
             <span>
-              Back at Greektown, where Michigan DevFest 2026 filled the
-              ballroom.
+              Our last summit: {BHM_2026.dateLabel} at {BHM_2026.venue}.
             </span>
-            <Link
-              to={DEVFEST_ARCHIVE_PATH}
+            <a
+              href={BHM_2026.albumUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-amber-300 hover:underline"
             >
-              <FaCamera aria-hidden="true" /> {DEVFEST_PHOTOGRAPHER.name}
-              <span className="sr-only">: Michigan DevFest 2026 photos</span>
-            </Link>
+              <FaCamera aria-hidden="true" /> See all photos
+              <NewTab />
+            </a>
           </figcaption>
         </figure>
       </div>

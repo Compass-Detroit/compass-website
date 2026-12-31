@@ -152,7 +152,7 @@ MarqueeRow.propTypes = {
 // This year's summits, each with its own event site
 const SUMMITS = [
   {
-    name: "International Women's Day Innovation Summit",
+    name: "Detroit International Women's Day Innovation Summit",
     when: 'March 2026',
     where: 'Google Detroit',
     desc: 'Women and allies leading in AI, engineering, design and entrepreneurship.',
@@ -168,7 +168,7 @@ const SUMMITS = [
     host: 'detroitpridesummit.com',
   },
   {
-    name: 'Latin Heritage Month Innovation Summit',
+    name: 'Detroit Latin Heritage Month Innovation Summit',
     when: 'September 19, 2026',
     where: 'Wayne State',
     desc: 'Latin innovators and allies, with SHPE Detroit, Techqueria Detroit and the WSU College of Engineering.',

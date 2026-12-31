@@ -9,6 +9,7 @@ import MiniCarousel from '@/components/ui/MiniCarousel'
 import CommunityCalendar from '@/components/events/CommunityCalendar'
 import { DEVFEST_2026 } from '@/data/2026/devfest'
 import { DEVFEST_PROGRAM_STATS } from '@/data/2026/devfestProgram'
+import { EVENT_TOTALS, getLatestStats } from '@/data/previousEventsData'
 import { BHM_2027 } from '@/data/2027/bhmSummit'
 import { EVENTS_2027, saveTheDateUrl } from '@/data/2027/events'
 
@@ -65,7 +66,7 @@ function isUpcoming(dateStr, endDate) {
 
 const allEvents = [
   {
-    name: 'Black History Month Innovation Summit',
+    name: 'Detroit Black History Month Innovation Summit',
     date: 'February 2026',
     month: 'FEB',
     location: 'Detroit, MI',
@@ -74,7 +75,7 @@ const allEvents = [
     desc: 'Celebrating Black excellence in technology with keynotes, panels, and networking focused on career advancement and innovation.',
   },
   {
-    name: "International Women's Day Innovation Summit",
+    name: "Detroit International Women's Day Innovation Summit",
     date: 'March 2026',
     month: 'MAR',
     location: 'Detroit, MI',
@@ -105,7 +106,7 @@ const allEvents = [
     speakers: ['Greg Miller', 'Shugmi Shumunov'],
   },
   {
-    name: 'Latin Heritage Month Innovation Summit',
+    name: 'Detroit Latin Heritage Month Innovation Summit',
     date: 'September 2026',
     endDate: '2026-09-19',
     month: 'SEP',
@@ -220,29 +221,25 @@ const eventLegacy = [
     desc: "Michigan's flagship technology conference spanning cloud, AI, mobile, web, and careers.",
     link: DEVFEST_2026.programPath,
     linkLabel: 'Speakers & Schedule',
-    stats: {
-      speakers: String(DEVFEST_PROGRAM_STATS.speakers),
-      attendees: DEVFEST_2026.attendees,
-      tracks: String(DEVFEST_PROGRAM_STATS.tracks),
-    },
+    stats: getLatestStats('devfest'),
   },
   {
-    name: 'BHM Innovation Summit',
+    name: 'Detroit BHM Innovation Summit',
     year: 2026,
     edition: '4th Annual',
     color: 'orange',
     desc: 'Celebrating Black innovation and excellence in technology across Detroit.',
     link: BHM_2027.siteUrl,
-    stats: { speakers: '30+', attendees: '200+', tracks: '4' },
+    stats: getLatestStats('bhm'),
   },
   {
-    name: 'IWD Innovation Summit',
+    name: 'Detroit IWD Innovation Summit',
     year: 2026,
     edition: '4th Annual',
     color: 'purple',
     desc: 'Empowering women in tech through innovation, leadership, and community.',
     link: 'https://iwdsummit.com',
-    stats: { speakers: '40+', attendees: '250+', tracks: '8' },
+    stats: getLatestStats('iwd'),
   },
   {
     name: 'AI Hackathon',
@@ -260,16 +257,16 @@ const eventLegacy = [
     color: 'rose',
     desc: 'Celebrating LGBTQ+ innovation and inclusive technology leadership.',
     link: 'https://www.detroitpridesummit.com',
-    stats: { speakers: '20+', attendees: '150+', tracks: '3' },
+    stats: getLatestStats('pride'),
   },
   {
-    name: 'LHM Innovation Summit',
+    name: 'Detroit LHM Innovation Summit',
     year: 2026,
     edition: '1st Annual',
     color: 'amber',
     desc: 'Celebrating Latin innovators and allies at Wayne State — talks, a panel, SHPE Detroit, Lotería and a fiesta.',
     link: 'https://hhmsummit.com',
-    stats: { speakers: '9', attendees: '20+ orgs', tracks: '1' },
+    stats: getLatestStats('lhm'),
   },
   {
     name: 'Hack Michigan',
@@ -307,7 +304,7 @@ export default function EventsPage() {
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[0.06] px-3 py-1">
             <span className="size-2 animate-pulse rounded-full bg-emerald-500" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
-              6 Events Planned
+              {events.length} Events Planned
             </span>
           </div>
           <h1 className="mb-6 max-w-[700px] text-4xl font-extrabold leading-[1.1] tracking-tight md:text-5xl">
@@ -615,10 +612,11 @@ export default function EventsPage() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-lg font-bold text-theme-primary">
-                      {ev.stats.attendees}
+                      {ev.stats.attendees ?? ev.stats.sessions}
                     </span>
                     <span className="text-[10px] uppercase text-gray-500">
-                      {ev.statLabels?.attendees ?? 'Attendees'}
+                      {ev.statLabels?.attendees ??
+                        (ev.stats.attendees ? 'Attendees' : 'Sessions')}
                     </span>
                   </div>
                   <div className="flex flex-col">
@@ -626,7 +624,8 @@ export default function EventsPage() {
                       {ev.stats.tracks}
                     </span>
                     <span className="text-[10px] uppercase text-gray-500">
-                      {ev.statLabels?.tracks ?? 'Tracks'}
+                      {ev.statLabels?.tracks ??
+                        (ev.stats.tracks === 1 ? 'Track' : 'Tracks')}
                     </span>
                   </div>
                 </div>
@@ -653,7 +652,7 @@ export default function EventsPage() {
           <div className="mt-8 text-center">
             <Link
               to="/gallery"
-              className="inline-flex items-center gap-2 rounded-full border border-surface bg-surface-card px-4 py-2 text-sm font-medium text-gray-400 transition-colors hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-surface bg-surface-card px-4 py-2 text-sm font-medium text-gray-400 transition-colors hover:border-primary/40 hover:text-theme-primary"
             >
               <span className="flex items-center gap-2">
                 <svg
@@ -827,19 +826,25 @@ export default function EventsPage() {
           </p>
           <div className="mb-10 flex justify-center gap-12">
             <div className="flex flex-col items-center">
-              <span className="text-3xl font-extrabold text-white">97+</span>
+              <span className="text-3xl font-extrabold text-theme-primary">
+                {EVENT_TOTALS.speakers}+
+              </span>
               <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-                Speakers
+                Speaker appearances
               </span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-3xl font-extrabold text-white">88+</span>
+              <span className="text-3xl font-extrabold text-theme-primary">
+                {EVENT_TOTALS.sessions}+
+              </span>
               <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                 Sessions
               </span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-3xl font-extrabold text-white">3</span>
+              <span className="text-3xl font-extrabold text-theme-primary">
+                {EVENT_TOTALS.years}
+              </span>
               <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                 Years
               </span>
@@ -879,7 +884,7 @@ export default function EventsPage() {
               </Link>
               <Link
                 to="/programs"
-                className="rounded-lg border border-surface px-8 py-4 text-base font-semibold text-white transition-colors hover:border-gray-500"
+                className="rounded-lg border border-surface px-8 py-4 text-base font-semibold text-theme-primary transition-colors hover:border-primary/40"
               >
                 Explore Programs
               </Link>

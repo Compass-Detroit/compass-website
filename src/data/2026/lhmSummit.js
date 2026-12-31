@@ -12,8 +12,8 @@ import JordanMazaira from '@/data/2026/assets/images/speakers/jordan_mazaira.web
 
 export const LHM_EVENT = {
   slug: 'lhm-summit-2026',
-  name: 'Latin Heritage Month Innovation Summit 2026',
-  shortName: 'LHM Innovation Summit',
+  name: 'Detroit Latin Heritage Month Innovation Summit 2026',
+  shortName: 'Detroit LHM Innovation Summit',
   date: '2026-09-19',
   dateLabel: 'Saturday, September 19, 2026',
   venue: 'WSU James and Patricia Anderson College of Engineering Building',

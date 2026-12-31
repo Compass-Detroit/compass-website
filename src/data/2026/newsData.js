@@ -57,7 +57,7 @@ export const newsArticles = [
     source: 'Compass Detroit',
     date: '2026-06-20',
     excerpt:
-      'LGBTQ+ leaders, technologists, and allies gathered at IBM HQ Detroit for the Pride Innovation Summit, featuring talks by Greg Miller and Shugmi Shumunov on building inclusive tech communities.',
+      'LGBTQ+ leaders, technologists, and allies gathered at IBM HQ Detroit for the Detroit Pride Innovation Summit, featuring talks by Greg Miller and Shugmi Shumunov on building inclusive tech communities.',
     url: 'https://www.detroitpridesummit.com/',
     image: null,
     category: 'Events',
@@ -65,11 +65,11 @@ export const newsArticles = [
   },
   {
     id: 6,
-    title: 'IWD Innovation Summit 2026: Break the Pattern',
+    title: 'Detroit IWD Innovation Summit 2026: Break the Pattern',
     source: 'Compass Detroit',
     date: '2026-03-28',
     excerpt:
-      "International Women's Day Innovation Summit brought together 40+ speakers across 8 tracks at Little Caesars Global Resource Center, celebrating women leading in technology.",
+      "The Detroit International Women's Day Innovation Summit brought together 40+ speakers across 8 tracks at Little Caesars Global Resource Center, celebrating women leading in technology.",
     url: 'https://iwdsummit.com',
     image: null,
     category: 'Events',
@@ -77,11 +77,12 @@ export const newsArticles = [
   },
   {
     id: 7,
-    title: 'BHM Innovation Summit 2026: The Belonging Blueprint Continues',
+    title:
+      'Detroit BHM Innovation Summit 2026: The Belonging Blueprint Continues',
     source: 'Compass Detroit',
     date: '2026-02-28',
     excerpt:
-      'The Black History Month Innovation Summit continued its tradition of celebrating Black excellence in technology with keynotes, panels, and networking in Detroit.',
+      'The Detroit Black History Month Innovation Summit continued its tradition of celebrating Black excellence in technology with keynotes, panels, and networking in Detroit.',
     url: '/events',
     image: null,
     category: 'Events',

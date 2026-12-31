@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import SiteLayout from '@/layouts/SiteLayout'
 import GalleryImage from '@/components/ui/GalleryImage'
 import { CATALOG_PHOTOS } from '@/data/galleryData'
+import { BHM_CATALOG_PHOTOS } from '@/data/2026/bhmGallery'
 import { LHM_CATALOG_PHOTOS } from '@/data/2026/lhmGallery'
 import { DEVFEST_CATALOG_PHOTOS } from '@/data/2026/devfestGallery'
 import {
@@ -18,12 +19,17 @@ import {
 
 const ALL_GALLERY_PHOTOS =
   CATALOG_PHOTOS && CATALOG_PHOTOS.length > 0
-    ? [...DEVFEST_CATALOG_PHOTOS, ...LHM_CATALOG_PHOTOS, ...CATALOG_PHOTOS]
+    ? [
+        ...DEVFEST_CATALOG_PHOTOS,
+        ...LHM_CATALOG_PHOTOS,
+        ...BHM_CATALOG_PHOTOS,
+        ...CATALOG_PHOTOS,
+      ]
     : [
         {
           id: 'img-1',
           src: '/assets/gallery/iwd26/iwd26-group-01.jpeg',
-          title: 'IWD Summit 2026 Group Photo',
+          title: 'Detroit IWD Summit 2026 Group Photo',
           category: 'IWD Summit 2026',
           photographer: 'Heart of the City Photography',
         },
@@ -33,7 +39,7 @@ const ALL_GALLERY_PHOTOS =
 const HERO_SLIDES = [
   {
     src: '/assets/gallery/iwd26/iwd26-group-01.jpeg',
-    title: 'IWD Innovation Summit 2026',
+    title: 'Detroit IWD Innovation Summit 2026',
     subtitle:
       "Celebrating inclusion, empowerment, and Detroit's tech community",
     credit: 'Heart of the City Photography x Shawn Lee Studios',
@@ -77,7 +83,7 @@ const SPOTLIGHT_SLIDES = [
   {
     id: 'iwd26-group',
     src: '/assets/gallery/iwd26/iwd26-group-01.jpeg',
-    title: 'IWD Summit 2026 Group Showcase',
+    title: 'Detroit IWD Summit 2026 Group Showcase',
     subtitle: 'Captured by Heart of the City Photography x Shawn Lee Studios',
     tag: 'IWD 2026',
   },
@@ -503,7 +509,7 @@ export default function GalleryPage() {
                   className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
                     selectedCategory === cat
                       ? 'bg-primary font-bold text-black shadow-md shadow-primary/20'
-                      : 'border border-surface bg-surface-card text-gray-400 hover:border-primary/40 hover:text-white'
+                      : 'border border-surface bg-surface-card text-gray-400 hover:border-primary/40 hover:text-theme-primary'
                   }`}
                 >
                   {cat}

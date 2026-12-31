@@ -2,7 +2,7 @@
 // Facts from the GDG Detroit event page.
 export const BHM_2027 = {
   name: 'Detroit Black History Month Innovation Summit 2027',
-  shortName: 'BHM Innovation Summit 2027',
+  shortName: 'Detroit BHM Innovation Summit 2027',
   dateLabel: 'Saturday, February 27, 2027',
   shortDateLabel: 'Feb 27, 2027',
   timeLabel: '8:00 AM – 4:30 PM',

@@ -653,7 +653,7 @@ export default function AboutPage() {
                 {
                   year: '2023',
                   title: 'Michigan DevFest',
-                  desc: 'Launched Michigan DevFest in partnership with GDG Detroit, bringing 200+ developers together.',
+                  desc: 'Launched Michigan DevFest in partnership with GDG Detroit, bringing 300+ developers together.',
                 },
                 {
                   year: '2024',

@@ -567,8 +567,8 @@ export default function ImpactReportPage() {
             The 2026–2027 season
           </h2>
           <p className="mx-auto mb-12 max-w-[700px] text-center text-lg leading-relaxed text-gray-500">
-            Opening with the Latin Heritage Month Innovation Summit at Wayne
-            State in September 2026, COMPASS continues expanding pathways
+            Opening with the Detroit Latin Heritage Month Innovation Summit at
+            Wayne State in September 2026, COMPASS continues expanding pathways
             through flagship Innovation Summits, Michigan DevFest, and Hack
             Michigan — while launching career opportunity resources and
             investing in community partner organizations across Detroit&apos;s

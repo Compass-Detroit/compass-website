@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent / "public/assets/gallery"
 OUT = ROOT / "_web"
 WIDTHS = (640, 1600)
 # Already published at web sizes
-SKIP_DIRS = {"_web", "lhm26"}
+SKIP_DIRS = {"_web", "lhm26", "bhm26"}
 EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 
 
