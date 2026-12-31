@@ -28,6 +28,7 @@ import {
 
 // Partner & sponsor logos — Row 1
 import GoogleLogo from '@/assets/images/sponsors/Google_logo.webp'
+import GilbertFamilyFoundationLogo from '@/assets/images/sponsors/Gilbert_Family_Foundation.webp'
 import IBMLogo from '@/assets/images/sponsors/spo-ibm-logo.webp'
 import DTELogo from '@/assets/images/sponsors/spo-dte-logo.webp'
 import LittleCaesarsLogo from '@/assets/images/sponsors/Little_Caesars.webp'
@@ -78,6 +79,12 @@ const stats = [
 
 const row1Logos = [
   { name: 'Google', logo: GoogleLogo },
+  {
+    name: 'Gilbert Family Foundation',
+    logo: GilbertFamilyFoundationLogo,
+    // Black lettering: needs a light tile
+    logoOnLight: true,
+  },
   { name: 'IBM', logo: IBMLogo },
   { name: 'DTE Energy', logo: DTELogo },
   { name: 'Little Caesars', logo: LittleCaesarsLogo },
@@ -120,7 +127,9 @@ function MarqueeRow({ logos, direction = 'left' }) {
         {doubled.map((p, i) => (
           <div
             key={`${p.name}-${i}`}
-            className="marquee-logo-wrap flex shrink-0 items-center justify-center rounded-xl bg-white/[0.06] px-6 py-4"
+            className={`marquee-logo-wrap flex shrink-0 items-center justify-center rounded-xl px-6 py-4 ${
+              p.logoOnLight ? '!bg-white' : 'bg-white/[0.06]'
+            }`}
           >
             <img
               src={p.logo}

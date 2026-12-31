@@ -45,7 +45,7 @@ const devfestSponsors = [
 
 const sponsors = [...currentSponsors, ...devfestSponsors]
 
-const emptySlots = 3 // "your logo here" slots; fills the last row of 6
+const emptySlots = 2 // "your logo here" slots; fills the last row of 6
 
 const pathways = [
   {

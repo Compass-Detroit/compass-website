@@ -1,5 +1,6 @@
 import DevOpsDetroit from '@/assets/images/sponsors/DevOps_Detroit_Logo.webp'
 import DTE from '@/assets/images/sponsors/spo-dte-logo.webp'
+import GilbertFamilyFoundation from '@/assets/images/sponsors/Gilbert_Family_Foundation.webp'
 import Google from '@/assets/images/sponsors/Google_logo.webp'
 import IBM from '@/assets/images/sponsors/IBM_logo.webp'
 import LittleCaesars from '@/assets/images/sponsors/Little_Caesars.webp'
@@ -35,6 +36,14 @@ We are committed to significantly improving the lives of as many people as possi
     },
   ],
   platinum: [
+    {
+      id: 24,
+      name: 'Gilbert Family Foundation',
+      logo: GilbertFamilyFoundation,
+      desc: "Founded by Jennifer and Dan Gilbert, the Gilbert Family Foundation builds economic opportunity across Detroit. The foundation invests in housing stability, public spaces, arts, and Detroit's tech and entrepreneurial ecosystem.",
+      url: 'https://gilbertfamilyfoundation.org/',
+      tier: 'Platinum Sponsor',
+    },
     {
       id: 2,
       name: 'IBM',
