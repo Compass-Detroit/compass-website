@@ -61,8 +61,8 @@ export default function LhmSummitRecap() {
               id="lhm-recap-title"
               className="text-3xl font-black tracking-tight text-theme-primary md:text-5xl"
             >
-              Latin Heritage Month{' '}
-              <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent">
+              Detroit Latin Heritage Month{' '}
+              <span className="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 dark:from-amber-300 dark:via-orange-400 dark:to-rose-400 bg-clip-text text-transparent">
                 Innovation Summit
               </span>
             </h2>
@@ -102,7 +102,7 @@ export default function LhmSummitRecap() {
           </div>
           <PhotoGallery
             photos={LHM_PHOTOS}
-            label="LHM Innovation Summit 2026 photos"
+            label="Detroit LHM Innovation Summit 2026 photos"
           />
         </div>
 

@@ -400,6 +400,11 @@ body {
   color: #78350f;
 }
 
+/* Gold gradient headings: pale on light surfaces, so use deeper golds (≥ 4.5:1) */
+.light .bg-clip-text.from-primary:not(.dark-surface *, .media-overlay *) {
+  background-image: linear-gradient(to right, #a16207, #c2410c);
+}
+
 .light .hover\:text-primary:hover,
 .theme-campus .hover\:text-primary:hover {
   color: #713f12;
@@ -508,6 +513,7 @@ body {
 .dark-surface,
 [class*='from-blue-950'],
 [class*='from-amber-950'],
+.from-gray-900,
 [class*='bg-black/'],
 .tier-card-platinum,
 .tier-card-gold {
@@ -529,7 +535,8 @@ body {
 
 .media-overlay .text-gray-300,
 .dark-surface .text-gray-300,
-[class*='from-blue-950'] .text-gray-300 {
+[class*='from-blue-950'] .text-gray-300,
+.from-gray-900 .text-gray-300 {
   color: #cbd5e1 !important;
 }
 
@@ -559,7 +566,8 @@ body {
 
 .media-overlay .text-primary,
 .dark-surface .text-primary,
-[class*='from-blue-950'] .text-primary {
+[class*='from-blue-950'] .text-primary,
+.from-gray-900 .text-primary {
   color: #efb403 !important;
 }
 
