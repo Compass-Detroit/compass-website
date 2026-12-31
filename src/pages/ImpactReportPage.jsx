@@ -23,6 +23,7 @@ import AutomationWorkz from '@/assets/images/sponsors/Automation_Workz.webp'
 
 import DTELogo from '@/assets/images/sponsors/spo-dte-logo.webp'
 import LittleCaesars from '@/assets/images/sponsors/Little_Caesars.webp'
+import GeneralMotorsLogo from '@/assets/images/sponsors/General_Motors.svg'
 import GilbertFamilyFoundationLogo from '@/assets/images/sponsors/Gilbert_Family_Foundation.webp'
 import GoogleLogo from '@/assets/images/sponsors/Google_logo.webp'
 import IBMLogo from '@/assets/images/sponsors/IBM_logo.webp'
@@ -70,7 +71,13 @@ const communityPartners = [
 
 const corporatePartners = [
   { name: 'DTE Energy', logo: DTELogo, url: 'https://www.dteenergy.com/' },
-  { name: 'General Motors', logo: null, url: 'https://www.gm.com/' },
+  {
+    name: 'General Motors',
+    logo: GeneralMotorsLogo,
+    // Black mark: needs a light tile
+    logoOnLight: true,
+    url: 'https://www.gm.com/',
+  },
   {
     name: 'Little Caesars',
     logo: LittleCaesars,
