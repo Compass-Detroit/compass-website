@@ -9,11 +9,11 @@ import {
 import { FaLightbulb } from 'react-icons/fa6'
 
 const PRESET_URLS = [
-  { label: 'COMPASS Website', url: 'https://compassdetroit.org' },
-  { label: 'DevFest Page', url: 'https://compassdetroit.org/events' },
-  { label: 'Speaker Directory', url: 'https://compassdetroit.org/speakers' },
-  { label: 'Community Hub', url: 'https://compassdetroit.org/community-hub' },
-  { label: 'Get Involved', url: 'https://compassdetroit.org/get-involved' },
+  { label: 'COMPASS Website', url: 'https://compass-detroit.com' },
+  { label: 'DevFest Page', url: 'https://compass-detroit.com/events' },
+  { label: 'Speaker Directory', url: 'https://compass-detroit.com/speakers' },
+  { label: 'Community Hub', url: 'https://compass-detroit.com/community-hub' },
+  { label: 'Get Involved', url: 'https://compass-detroit.com/get-involved' },
   { label: 'GitHub', url: 'https://github.com/Compass-Detroit' },
   {
     label: 'LinkedIn',
@@ -38,7 +38,7 @@ const SIZE_OPTIONS = [
 ]
 
 export default function QRCodeGeneratorPage() {
-  const [url, setUrl] = useState('https://compassdetroit.org')
+  const [url, setUrl] = useState('https://compass-detroit.com')
   const [fgColor, setFgColor] = useState('#000000')
   const [bgColor, setBgColor] = useState('#ffffff')
   const [size, setSize] = useState(256)
@@ -284,7 +284,7 @@ export default function QRCodeGeneratorPage() {
                   type="text"
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://compassdetroit.org"
+                  placeholder="https://compass-detroit.com"
                   className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-900 transition-colors focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                 />
 

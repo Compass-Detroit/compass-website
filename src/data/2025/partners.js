@@ -144,7 +144,8 @@ We are committed to significantly improving the lives of as many people as possi
       name: 'NSBE Detroit',
       logo: NSBEDetroit,
       desc: 'National Society of Black Engineers Detroit Professional Chapter supports Black engineers and their communities.',
-      url: 'https://nsbedetroitprofessionals.org/',
+      // Expired certificate and returns 500; restore once their site is back
+      url: null,
       tier: 'Organization',
     },
     {

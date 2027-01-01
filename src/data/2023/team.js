@@ -174,7 +174,7 @@ export const teamData = [
     id: 16,
     name: 'Mohamad Alabudi',
     linkedin: 'https://www.linkedin.com/in/malabudi',
-    github: 'https://malabudi.github.io/',
+    github: 'https://github.com/malabudi',
     avatar: MohamadAlabudi,
     bio: `Mohamad is currently pursuing a Bachelor's in Software Engineering. His primary expertise lies in full-stack web development, supplemented by ongoing learning in AWS cloud technologies. He is keen to master industry-standard frameworks, explore mobile development, and deepen his cloud expertise. Some of his hobbies include playing music, 3D printing and gaming.`,
     university: 'University of Michigan - Dearborn',

@@ -728,10 +728,10 @@ const SpeakerSubmissionPage = () => {
                   about the process, our team is here to help.
                 </p>
                 <a
-                  href="mailto:speakers@compassdetroit.com"
+                  href="mailto:whatupdoe@compass-detroit.com"
                   className="inline-block text-sm font-semibold text-primary hover:text-white transition-colors"
                 >
-                  speakers@compassdetroit.com
+                  whatupdoe@compass-detroit.com
                 </a>
               </div>
 
