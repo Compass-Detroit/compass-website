@@ -8,9 +8,9 @@ import { SANITY_PROJECTS, sanityUpstream } from './src/services/sanity.js'
 export default defineConfig({
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@assets': path.resolve(__dirname, './src/assets'),
-      '@components': path.resolve(__dirname, './src/components'),
+      '@': path.resolve(import.meta.dirname, './src'),
+      '@assets': path.resolve(import.meta.dirname, './src/assets'),
+      '@components': path.resolve(import.meta.dirname, './src/components'),
     },
   },
   plugins: [
@@ -47,6 +47,8 @@ export default defineConfig({
   },
   build: {
     sourcemap: true,
+    // Vite 4's default browsers; Vite 8 would drop Safari older than 16.4
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
   },
   base: '/',
 })
