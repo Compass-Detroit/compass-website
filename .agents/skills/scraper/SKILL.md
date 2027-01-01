@@ -15,12 +15,12 @@ Collect, normalize, and enrich speaker data across all COMPASS Detroit event rep
 
 ## Data Sources
 
-| Source | Repo | Format |
-|--------|------|--------|
+| Source            | Repo                              | Format                        |
+| ----------------- | --------------------------------- | ----------------------------- |
 | DevFest 2023-2026 | `Compass-Detroit/compass-website` | `src/data/{year}/speakers.js` |
-| IWD Summit | `Compass-Detroit/iwdsummit` | Speaker data in components |
-| BHM Summit | `Compass-Detroit/BHM-website` | Speaker data in components |
-| Pride MI | `Compass-Detroit/pridemi26` | Speaker data in components |
+| IWD Summit        | `Compass-Detroit/iwdsummit`       | Speaker data in components    |
+| BHM Summit        | `Compass-Detroit/BHM-website`     | Speaker data in components    |
+| Pride MI          | `Compass-Detroit/pridemi26`       | Speaker data in components    |
 
 ## Speaker Schema
 
@@ -81,6 +81,7 @@ Every speaker record must conform to this schema:
 ## Output
 
 Report format:
+
 ```
 Speakers: N unique across M years
 Missing bios: [names]

@@ -906,6 +906,7 @@ export default function HomePage() {
           <div className="mb-12 overflow-hidden rounded-2xl border border-surface">
             <MiniCarousel
               photos={communityPhotos}
+              label="Community photos"
               aspectRatio="3/1"
               showArrows={true}
               interval={5000}
@@ -1115,6 +1116,7 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-xl border border-surface">
               <MiniCarousel
                 photos={innovationSummitPhotos}
+                label="Innovation Summit photos"
                 aspectRatio="2/1"
                 interval={4000}
               />
@@ -1122,6 +1124,7 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-xl border border-surface">
               <MiniCarousel
                 photos={careerMentorshipPhotos}
+                label="Career and mentorship photos"
                 aspectRatio="2/1"
                 interval={4500}
               />

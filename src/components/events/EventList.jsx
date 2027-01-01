@@ -41,7 +41,7 @@ const EventList = () => {
         </div>
       </section>
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <section
           aria-labelledby="events-heading"
           className="flex flex-col items-center justify-center bg-white py-16"

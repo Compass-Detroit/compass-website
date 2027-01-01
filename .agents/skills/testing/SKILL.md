@@ -9,23 +9,23 @@ description: >
 
 ## Stack
 
-| Layer | Tool | Config |
-|-------|------|--------|
-| Unit/Integration | Vitest + @testing-library/react | vitest.config.js |
-| E2E | Playwright | playwright.config.js |
-| Cross-browser | Selenium WebDriver | selenium.config.js |
-| Accessibility | @axe-core/playwright + @axe-core/react | Built into E2E + dev mode |
-| Coverage | @vitest/coverage-v8 | Istanbul reporter |
+| Layer            | Tool                                   | Config                    |
+| ---------------- | -------------------------------------- | ------------------------- |
+| Unit/Integration | Vitest + @testing-library/react        | vitest.config.js          |
+| E2E              | Playwright                             | playwright.config.js      |
+| Cross-browser    | Selenium WebDriver                     | selenium.config.js        |
+| Accessibility    | @axe-core/playwright + @axe-core/react | Built into E2E + dev mode |
+| Coverage         | @vitest/coverage-v8                    | Istanbul reporter         |
 
 ## File Locations
 
-| Type | Pattern | Example |
-|------|---------|--------|
-| Unit test | `src/**/*.test.{js,jsx}` | `src/utils/speakerRegistry.test.js` |
+| Type           | Pattern                        | Example                              |
+| -------------- | ------------------------------ | ------------------------------------ |
+| Unit test      | `src/**/*.test.{js,jsx}`       | `src/utils/speakerRegistry.test.js`  |
 | Component test | `src/components/**/*.test.jsx` | `src/components/SiteNavbar.test.jsx` |
-| Page test | `src/pages/**/*.test.jsx` | `src/pages/HomePage.test.jsx` |
-| E2E test | `e2e/*.spec.js` | `e2e/navigation.spec.js` |
-| Selenium test | `selenium/*.test.js` | `selenium/smoke.test.js` |
+| Page test      | `src/pages/**/*.test.jsx`      | `src/pages/HomePage.test.jsx`        |
+| E2E test       | `e2e/*.spec.js`                | `e2e/navigation.spec.js`             |
+| Selenium test  | `selenium/*.test.js`           | `selenium/smoke.test.js`             |
 
 ## Test Naming
 
@@ -40,9 +40,12 @@ description: >
 const wrap = (ui) => render(<BrowserRouter>{ui}</BrowserRouter>)
 
 // Components using useTheme()
-const wrapAll = (ui) => render(
-  <BrowserRouter><ThemeProvider>{ui}</ThemeProvider></BrowserRouter>
-)
+const wrapAll = (ui) =>
+  render(
+    <BrowserRouter>
+      <ThemeProvider>{ui}</ThemeProvider>
+    </BrowserRouter>
+  )
 ```
 
 ## Common Mocks
@@ -54,26 +57,32 @@ vi.mock('@/assets/images/compass-logo.svg', () => ({
 }))
 
 // Heavy child components
-vi.mock('@/components/SiteNavbar', () => ({ default: () => <nav data-testid="navbar" /> }))
-vi.mock('@/components/SiteFooter', () => ({ default: () => <footer data-testid="footer" /> }))
+vi.mock('@/components/SiteNavbar', () => ({
+  default: () => <nav data-testid="navbar" />,
+}))
+vi.mock('@/components/SiteFooter', () => ({
+  default: () => <footer data-testid="footer" />,
+}))
 
 // Data modules
 vi.mock('@/utils/speakerRegistry', () => ({
-  getAllSpeakers: () => [/* minimal test data */],
+  getAllSpeakers: () => [
+    /* minimal test data */
+  ],
 }))
 ```
 
 ## When to Write Which Test
 
-| Change | Test type |
-|--------|-----------|
-| New utility function | Unit test |
-| New component | Component test (render + interaction) |
-| New page | Page integration test (mocked deps) + E2E smoke |
-| Bug fix | Unit test reproducing the bug |
-| Visual change | E2E screenshot (Playwright or Selenium) |
-| Accessibility | E2E axe scan |
-| Cross-browser issue | Selenium test |
+| Change               | Test type                                       |
+| -------------------- | ----------------------------------------------- |
+| New utility function | Unit test                                       |
+| New component        | Component test (render + interaction)           |
+| New page             | Page integration test (mocked deps) + E2E smoke |
+| Bug fix              | Unit test reproducing the bug                   |
+| Visual change        | E2E screenshot (Playwright or Selenium)         |
+| Accessibility        | E2E axe scan                                    |
+| Cross-browser issue  | Selenium test                                   |
 
 ## Scripts
 
