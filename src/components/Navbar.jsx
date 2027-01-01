@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FaBars, FaChevronDown, FaXmark } from 'react-icons/fa6'
 import { Link, useLocation } from 'react-router-dom'
 import CompassDetroitLogo from './ui/CompassDetroitLogo'
@@ -6,13 +6,11 @@ import { sections, pathways } from '@/data/2026/navigation'
 
 function Navbar() {
   const location = useLocation()
-  const isHomePage = location.pathname === '/'
-  const [activeLink, setActiveLink] = useState('landing')
+  const [hasScrolled, setHasScrolled] = useState(false)
   const [isNavVisible, setIsNavVisible] = useState(false)
   const [isPathwaysOpen, setIsPathwaysOpen] = useState(false)
   const [isPathwaysExpandedMobile, setIsPathwaysExpandedMobile] =
     useState(false)
-  const [isManualNavigation, setIsManualNavigation] = useState(false)
 
   // Auto-expand Pathways on mobile when we're on a pathway page
   const isPathwayPage = pathways.children.some(
@@ -23,7 +21,6 @@ function Navbar() {
       setIsPathwaysExpandedMobile(true)
     }
   }, [isPathwayPage])
-  const [isNavigating, setIsNavigating] = useState(false)
   const [isDarkMode, setIsDarkMode] = useState(
     window.matchMedia('(prefers-color-scheme: dark)').matches
   )
@@ -134,40 +131,6 @@ function Navbar() {
     }
   }
 
-  // Helper function to get accurate navbar height
-  const getNavbarHeight = useCallback(() => {
-    const navbar = document.querySelector('nav')
-    return navbar ? navbar.offsetHeight : 96
-  }, [])
-
-  // Helper function to calculate scroll position
-  const calculateScrollPosition = useCallback(
-    (target) => {
-      const navbarHeight = getNavbarHeight()
-      const targetRect = target.getBoundingClientRect()
-      return targetRect.top + window.pageYOffset - navbarHeight
-    },
-    [getNavbarHeight]
-  )
-
-  // Helper function to reset navigation state after delay
-  const resetNavigationState = useCallback((delay) => {
-    setTimeout(() => {
-      setIsManualNavigation(false)
-      setIsNavigating(false)
-    }, delay)
-  }, [])
-
-  // Helper function to perform scroll and reset state
-  const performScroll = useCallback(
-    (target, resetDelay) => {
-      const scrollPosition = calculateScrollPosition(target)
-      window.scrollTo({ top: scrollPosition, behavior: 'smooth' })
-      resetNavigationState(resetDelay)
-    },
-    [calculateScrollPosition, resetNavigationState]
-  )
-
   // Helper function to close mobile nav
   const closeMobileNav = () => {
     if (isNavVisible) {
@@ -183,158 +146,19 @@ function Navbar() {
       setIsNavVisible(false)
     }
 
-    // Set active link to landing
-    setActiveLink('landing')
-
     // Scroll to top of page
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  // Smooth scroll to section when navigating to /#section-id from another page
+  // The bar gains a shadow and its dark-mode colours once the page scrolls
   useEffect(() => {
-    if (location.pathname !== '/' || !location.hash) return
-
-    const sectionId = location.hash.slice(1).toLowerCase()
-    const validSectionIds = sections.map((s) => s.id)
-    if (!sectionId || !validSectionIds.includes(sectionId)) return
-
-    const scrollToSection = (target) => {
-      if (!target) return
-      setActiveLink(sectionId)
-      setIsManualNavigation(true)
-      performScroll(target, 500)
-    }
-
-    const tryScroll = (retriesLeft = 10) => {
-      const target = document.querySelector(`#${sectionId}`)
-      if (target) {
-        scrollToSection(target)
-        return
-      }
-      if (retriesLeft > 0) {
-        requestAnimationFrame(() => tryScroll(retriesLeft - 1))
-      }
-    }
-
-    // Wait for home page to mount and render the section
-    const id = requestAnimationFrame(() => {
-      tryScroll()
+    const handleScroll = () => setHasScrolled(true)
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+      once: true,
     })
-    return () => cancelAnimationFrame(id)
-  }, [location.pathname, location.hash, performScroll])
-
-  useEffect(() => {
-    // Function to set the active link based on scroll position
-    // Algorithm Explanation:
-    // Section will be set to active if it touches or pass the navbar
-    const handleScroll = () => {
-      // Skip scroll detection during manual navigation
-      if (isManualNavigation) return
-
-      // Use dynamic navbar height for accurate scroll detection
-      const navbarHeight = getNavbarHeight()
-
-      // Set Default section to landing (first element in sections)
-      let currentSection = sections[0].id
-
-      // This will track the closest distance to navbar
-      let minDistance = Infinity
-
-      sections.forEach((section, index) => {
-        const target = document.querySelector(`#${section.id}`)
-        if (!target) return
-
-        const rect = target.getBoundingClientRect()
-
-        // Check if section is in view (top is above navbar but bottom is below navbar)
-        const sectionTop = rect.top
-        const sectionBottom = rect.bottom
-        const isInView =
-          sectionTop <= navbarHeight && sectionBottom > navbarHeight
-
-        // Check if section has passed the navbar by a reasonable amount
-        const hasPassedNavbar = sectionTop <= navbarHeight - 50 // 50px buffer
-
-        if (isInView) {
-          // Section is currently in view
-          currentSection = section.id
-        } else if (hasPassedNavbar) {
-          // Section has passed the navbar, use it as fallback
-          const distance = Math.abs(sectionTop - navbarHeight)
-          if (distance < minDistance) {
-            currentSection = section.id
-            minDistance = distance
-          }
-        }
-
-        // Special case: last section when scrolled to bottom
-        if (index === sections.length - 1) {
-          const scrolledToBottom =
-            window.innerHeight + window.scrollY >=
-            document.body.offsetHeight - 10 // near bottom
-
-          if (scrolledToBottom) {
-            currentSection = section.id
-          }
-        }
-      })
-
-      setActiveLink(currentSection)
-    }
-
-    // Attach the scroll event listener
-    window.addEventListener('scroll', handleScroll)
-
-    // Clean up the event listener when the component unmounts
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-    }
-  }, [isManualNavigation, activeLink, getNavbarHeight])
-
-  const handleNavigation = (event, sectionId) => {
-    event.preventDefault()
-
-    // Prevent multiple rapid clicks
-    if (isNavigating) {
-      return
-    }
-
-    const target = document.querySelector(`#${sectionId}`)
-
-    if (target) {
-      // Check if we're already at this section (within a reasonable distance)
-      const navbarHeight = getNavbarHeight()
-      const targetRect = target.getBoundingClientRect()
-      const distanceFromTarget = Math.abs(targetRect.top - navbarHeight)
-
-      // If we're already close to the target (within 100px), just update active link and return
-      if (distanceFromTarget < 100 && !isNavVisible) {
-        setActiveLink(sectionId)
-        return
-      }
-
-      // Set navigation state
-      setIsNavigating(true)
-      setActiveLink(sectionId)
-      setIsManualNavigation(true)
-
-      // Check if this is a mobile navigation (mobile nav is visible)
-      const isMobileNavigation = isNavVisible
-
-      if (isMobileNavigation) {
-        // Mobile navigation logic
-        closeMobileNav()
-
-        // Wait for mobile nav animation to complete before scrolling
-        setTimeout(() => {
-          performScroll(target, 1000) // 1000ms reset delay for mobile
-        }, 350) // Wait for mobile nav animation
-      } else {
-        // Desktop navigation logic - immediate scroll
-        performScroll(target, 500) // 500ms reset delay for desktop
-      }
-    }
-  }
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     // Function to close the nav when the user clicks outside of it
@@ -371,23 +195,11 @@ function Navbar() {
       className="z-50 flex flex-row flex-nowrap items-baseline justify-end gap-x-6 px-4 py-2"
     >
       {sections.map((section) => (
-        <li key={section.id} role="none" className="text-center">
+        <li key={section.to} role="none" className="text-center">
           <Link
-            to={isHomePage ? `#${section.id}` : `/#${section.id}`}
-            onClick={
-              isHomePage
-                ? (event) => handleNavigation(event, section.id)
-                : undefined
-            }
+            to={section.to}
             role="menuitem"
-            aria-current={activeLink === section.id ? 'page' : undefined}
-            className={`${
-              section.id === 'landing' ? 'hidden' : ''
-            } relative px-2 py-4 pb-2 ${
-              activeLink === section.id
-                ? 'after:w-full after:opacity-100'
-                : 'after:w-0 after:opacity-0'
-            } after:absolute after:bottom-0 after:left-0 after:h-1 after:bg-primary-400 after:transition-all after:duration-300 after:ease-in-out`}
+            className="relative px-2 py-4 pb-2 after:absolute after:bottom-0 after:left-0 after:h-1 after:w-0 after:bg-primary-400 after:opacity-0 after:transition-all after:duration-300 after:ease-in-out hover:after:w-full hover:after:opacity-100"
           >
             {section.text}
           </Link>
@@ -459,23 +271,11 @@ function Navbar() {
   const mobileNavList = (
     <ul className="flex flex-col space-y-2 p-4 dark:bg-gray-700 dark:text-white">
       {sections.map((section) => (
-        <li
-          key={section.id}
-          className={`${section.id === 'landing' ? 'hidden' : ''}`}
-        >
+        <li key={section.to}>
           <Link
-            to={isHomePage ? `#${section.id}` : `/#${section.id}`}
-            onClick={
-              isHomePage
-                ? (event) => handleNavigation(event, section.id)
-                : undefined
-            }
-            aria-current={activeLink === section.id ? 'page' : undefined}
-            className={`block rounded-lg px-4 py-3 text-center transition-colors hover:bg-gray-100 dark:hover:bg-primary-400 ${
-              activeLink === section.id
-                ? 'bg-primary-100 font-semibold text-primary-700'
-                : 'text-gray-700 dark:text-white dark:hover:text-gray-900'
-            }`}
+            to={section.to}
+            onClick={closeMobileNav}
+            className="block rounded-lg px-4 py-3 text-center text-gray-700 transition-colors hover:bg-gray-100 dark:text-white dark:hover:bg-primary-400 dark:hover:text-gray-900"
           >
             {section.text}
           </Link>
@@ -532,18 +332,11 @@ function Navbar() {
       ref={navRef}
       aria-label="Main navigation"
       className={`fixed left-0 top-0 z-30 w-screen ${
-        activeLink === 'landing'
+        !hasScrolled
           ? 'bg-white text-sky-900'
           : 'bg-white text-gray-700 shadow-lg dark:bg-gray-700 dark:text-gray-100'
       }`}
     >
-      {/* Screen Reader Announcements */}
-      <div aria-live="polite" aria-atomic="true" className="sr-only">
-        {activeLink &&
-          `Currently viewing ${
-            sections.find((s) => s.id === activeLink)?.text
-          } section`}
-      </div>
       <div
         className="grid w-full min-w-0 max-w-full grid-cols-[1fr_auto] items-center gap-2 p-2 sm:p-4"
         style={{ width: '100%', maxWidth: '100%' }}
@@ -555,9 +348,7 @@ function Navbar() {
           aria-label="Go to home page"
         >
           <CompassDetroitLogo
-            textColor={
-              isDarkMode && activeLink !== 'landing' ? '#FFFFFF' : '#0c4a6e'
-            }
+            textColor={isDarkMode && hasScrolled ? '#FFFFFF' : '#0c4a6e'}
             className="h-12 sm:h-16"
           />
         </Link>
@@ -570,7 +361,7 @@ function Navbar() {
           aria-expanded={isNavVisible}
           aria-controls="mobile-navigation"
           className={`touch-manipulation rounded border-2 p-2 transition-colors sm:px-4 xl:hidden ${
-            activeLink === 'landing'
+            !hasScrolled
               ? 'border-sky-900 hover:bg-primary-300 active:bg-primary-200'
               : 'border-gray-300 hover:bg-gray-100 active:bg-gray-200 dark:text-gray-100 dark:hover:bg-primary-400'
           }`}
@@ -614,7 +405,7 @@ function Navbar() {
             id="mobile-navigation"
             aria-labelledby="mobile-menu-button"
             className={`block w-full overflow-hidden bg-white shadow-lg ${
-              activeLink === 'landing'
+              !hasScrolled
                 ? 'bg-primary-400'
                 : 'bg-white dark:bg-gray-900 dark:text-white'
             }`}
