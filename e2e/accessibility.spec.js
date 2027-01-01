@@ -43,12 +43,10 @@ test.describe('Accessibility', () => {
 
   test('skip link moves focus to main', async ({ page }) => {
     await page.goto('/')
+    await expect(page.locator('main')).toBeVisible()
     await page.keyboard.press('Tab')
     await page.keyboard.press('Enter')
-    const focused = await page.evaluate(() =>
-      document.activeElement.tagName.toLowerCase()
-    )
-    expect(['main', 'div', 'section']).toContain(focused)
+    await expect(page.locator('main')).toBeFocused()
   })
 
   test('images have alt text', async ({ page }) => {
