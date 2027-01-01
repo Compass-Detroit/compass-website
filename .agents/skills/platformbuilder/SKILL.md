@@ -44,6 +44,7 @@ Self-hosted, custom-built stack:
 ## Database Schema Patterns
 
 ### Members
+
 ```sql
 members (
   id UUID PRIMARY KEY,
@@ -64,6 +65,7 @@ members (
 ```
 
 ### Subcommittees
+
 ```sql
 subcommittees (
   id UUID PRIMARY KEY,
@@ -75,6 +77,7 @@ subcommittees (
 ```
 
 ### Newsletter
+
 ```sql
 subscribers (
   id UUID PRIMARY KEY,
@@ -128,6 +131,7 @@ newsletters (
 ## Quality Gates
 
 Before shipping any platform feature:
+
 1. Works on mobile (375px)
 2. Dark mode tested
 3. Accessibility: keyboard navigable, screen reader tested

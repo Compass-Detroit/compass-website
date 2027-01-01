@@ -15,15 +15,15 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: 'save-link',
     title: 'Save to Reading List',
-    contexts: ['link']        // Only show on right-click of links
-  });
+    contexts: ['link'], // Only show on right-click of links
+  })
 
   chrome.contextMenus.create({
     id: 'translate-selection',
-    title: 'Translate "%s"',   // %s = selected text
-    contexts: ['selection']
-  });
-});
+    title: 'Translate "%s"', // %s = selected text
+    contexts: ['selection'],
+  })
+})
 ```
 
 ## Handling Clicks
@@ -32,13 +32,13 @@ chrome.runtime.onInstalled.addListener(() => {
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   switch (info.menuItemId) {
     case 'save-link':
-      saveLink(info.linkUrl, info.selectionText || info.linkUrl);
-      break;
+      saveLink(info.linkUrl, info.selectionText || info.linkUrl)
+      break
     case 'translate-selection':
-      translateText(info.selectionText, tab.id);
-      break;
+      translateText(info.selectionText, tab.id)
+      break
   }
-});
+})
 ```
 
 ## Context Types
@@ -48,15 +48,29 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 ## Submenus
 
 ```js
-chrome.contextMenus.create({ id: 'parent', title: 'My Extension', contexts: ['page'] });
-chrome.contextMenus.create({ id: 'child1', parentId: 'parent', title: 'Option 1', contexts: ['page'] });
-chrome.contextMenus.create({ id: 'child2', parentId: 'parent', title: 'Option 2', contexts: ['page'] });
+chrome.contextMenus.create({
+  id: 'parent',
+  title: 'My Extension',
+  contexts: ['page'],
+})
+chrome.contextMenus.create({
+  id: 'child1',
+  parentId: 'parent',
+  title: 'Option 1',
+  contexts: ['page'],
+})
+chrome.contextMenus.create({
+  id: 'child2',
+  parentId: 'parent',
+  title: 'Option 2',
+  contexts: ['page'],
+})
 ```
 
 ## Dynamic Updates
 
 ```js
-chrome.contextMenus.update('save-link', { title: 'New Title' });
-chrome.contextMenus.remove('save-link');
-chrome.contextMenus.removeAll();
+chrome.contextMenus.update('save-link', { title: 'New Title' })
+chrome.contextMenus.remove('save-link')
+chrome.contextMenus.removeAll()
 ```

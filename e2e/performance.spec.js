@@ -19,10 +19,14 @@ test.describe('Performance', () => {
   test('no console errors on page load', async ({ page }) => {
     const errors = []
     page.on('console', (msg) => {
-      if (msg.type() === 'error') errors.push(msg.text())
+      // Vercel serves its analytics scripts only on its own deployments
+      const source = `${msg.text()} ${msg.location().url}`
+      if (msg.type() === 'error' && !source.includes('/_vercel/'))
+        errors.push(msg.text())
     })
     await page.goto('/')
-    expect(errors.length).toBe(0)
+    await expect(page.locator('main')).toBeVisible()
+    expect(errors).toEqual([])
   })
 
   test('images use lazy loading when appropriate', async ({ page }) => {

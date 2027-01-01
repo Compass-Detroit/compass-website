@@ -156,7 +156,7 @@ export default function ResourcesPage() {
     <SiteLayout>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute -right-40 -top-40 size-[400px] rounded-full bg-primary/[0.04] blur-3xl" />
+        <div className="pointer-events-none absolute -right-40 -top-40 size-[400px] rounded-full bg-primary/[0.04] blur-3xl" />
         <div className="mx-auto max-w-[1200px] px-6 pb-16 pt-24">
           <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.08em] text-primary">
             Resources

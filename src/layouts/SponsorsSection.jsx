@@ -32,6 +32,9 @@ const SponsorsSection = ({
               {sponsorsData.map((sponsor) => (
                 <button
                   key={sponsor.id}
+                  type="button"
+                  // No site to open: keep the card, drop the dead click
+                  disabled={!sponsor.url}
                   className="group relative flex justify-center p-4 transition-transform duration-200 hover:scale-105"
                   onClick={() => window.open(sponsor.url, '_blank')}
                 >
@@ -91,7 +94,7 @@ SponsorsSection.propTypes = {
       name: PropTypes.string.isRequired,
       logo: PropTypes.string.isRequired,
       desc: PropTypes.string.isRequired,
-      url: PropTypes.string.isRequired,
+      url: PropTypes.string,
     })
   ),
   year: PropTypes.number,

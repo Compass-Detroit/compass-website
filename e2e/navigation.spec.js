@@ -35,17 +35,18 @@ test.describe('Navigation', () => {
   })
 
   test('invalid route shows 404', async ({ page }) => {
-    const response = await page.goto('/nonexistent-page')
-    expect(response.status()).toBe(404)
+    // Every path serves index.html (see vercel.json), so the status is always
+    // 200; the router renders the 404 page
+    await page.goto('/nonexistent-page')
     await expect(page.getByText('404', { exact: false }).first()).toBeVisible()
   })
 
   test('skip link is first focusable element', async ({ page }) => {
     await page.goto('/')
+    await expect(page.locator('main')).toBeVisible()
     await page.keyboard.press('Tab')
-    const focused = await page.evaluate(
-      () => document.activeElement.textContent
-    )
-    expect(focused.toLowerCase()).toContain('skip')
+    await expect(
+      page.getByRole('link', { name: 'Skip to main content' })
+    ).toBeFocused()
   })
 })

@@ -11,6 +11,7 @@ const MiniCarousel = ({
   className = '',
   showDots = true,
   showArrows = true,
+  label = 'Photo carousel',
 }) => {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
@@ -53,7 +54,7 @@ const MiniCarousel = ({
       onMouseLeave={() => setIsHovered(false)}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Photo carousel"
+      aria-label={label}
     >
       {photos.map((photo, index) => {
         const isActive = isReducedMotion ? index === 0 : index === activeIndex
@@ -145,6 +146,8 @@ MiniCarousel.propTypes = {
   className: PropTypes.string,
   showDots: PropTypes.bool,
   showArrows: PropTypes.bool,
+  /** Names the region; give each one its own when a page has several */
+  label: PropTypes.string,
 }
 
 export default MiniCarousel

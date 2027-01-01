@@ -1,12 +1,12 @@
-// Navigation sections used in Navbar and Footer
+// Site pages linked from the Navbar and Footer
 export const sections = [
-  { id: 'location', text: 'About' },
-  { id: 'schedule', text: 'Schedule' },
-  { id: 'community', text: 'Community' },
-  { id: 'members', text: 'Members' },
-  { id: 'speakers', text: 'Speakers' },
-  { id: 'partners', text: 'Partners' },
-  { id: 'leadership', text: 'Leadership' },
+  { to: '/about', text: 'About' },
+  { to: '/events', text: 'Schedule' },
+  { to: '/community', text: 'Community' },
+  { to: '/members', text: 'Members' },
+  { to: '/speakers', text: 'Speakers' },
+  { to: '/get-involved#partners', text: 'Partners' },
+  { to: '/team', text: 'Leadership' },
 ]
 
 // Pathways dropdown: careers-hub, connections, media (used in Navbar)

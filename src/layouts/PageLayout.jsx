@@ -8,7 +8,12 @@ export const PageLayout = ({ children }) => {
   return (
     <>
       <Navbar />
-      <main id="main-content" aria-labelledby="main-heading">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="focus:outline-none"
+        aria-labelledby="main-heading"
+      >
         {children}
       </main>
       <Footer />

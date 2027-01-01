@@ -164,9 +164,9 @@ const GalleryManagerPage = () => {
 
   return (
     <PageLayout>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-20">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-16 sm:pt-24">
         {/* Top Toolbar */}
-        <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-16 z-30 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-16 z-20 shadow-sm sm:top-24">
           <div className="max-w-7xl mx-auto p-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div>
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -285,7 +285,11 @@ const GalleryManagerPage = () => {
                       </button>
                       <button
                         onClick={() => toggleFeatured(photo.id)}
-                        className={`transition-colors ${photo.featured ? 'text-primary' : 'text-white/70 hover:text-primary'}`}
+                        className={`transition-colors ${
+                          photo.featured
+                            ? 'text-primary'
+                            : 'text-white/70 hover:text-primary'
+                        }`}
                         title="Toggle Featured"
                       >
                         <FaStar className="text-xl" />

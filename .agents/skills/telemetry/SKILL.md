@@ -34,30 +34,30 @@ TelemetryProvider (React Context)
 
 ## Event Naming Conventions
 
-| Category | Action | Example |
-|----------|--------|---------|
-| navigation | page_view | `trackPageView('/speakers')` |
-| settings | theme_toggle | `trackEvent('settings', 'theme_toggle', 'dark')` |
-| settings | font_change | `trackEvent('settings', 'font_change', 'orbitron')` |
-| speakers | profile_view | `trackEvent('speakers', 'profile_view', slug)` |
-| speakers | search | `trackEvent('speakers', 'search', query)` |
-| tools | feature_use | `trackFeatureUsage('newsletter_studio')` |
-| tools | feature_use | `trackFeatureUsage('social_card_generator')` |
-| engagement | scroll_depth | auto-tracked by usePageTelemetry |
-| engagement | time_on_page | auto-tracked by usePageTelemetry |
-| error | uncaught | auto-tracked via window.onerror |
-| error | unhandled_promise | auto-tracked |
-| error | component_error | auto-tracked via ErrorBoundary |
+| Category   | Action            | Example                                             |
+| ---------- | ----------------- | --------------------------------------------------- |
+| navigation | page_view         | `trackPageView('/speakers')`                        |
+| settings   | theme_toggle      | `trackEvent('settings', 'theme_toggle', 'dark')`    |
+| settings   | font_change       | `trackEvent('settings', 'font_change', 'orbitron')` |
+| speakers   | profile_view      | `trackEvent('speakers', 'profile_view', slug)`      |
+| speakers   | search            | `trackEvent('speakers', 'search', query)`           |
+| tools      | feature_use       | `trackFeatureUsage('newsletter_studio')`            |
+| tools      | feature_use       | `trackFeatureUsage('social_card_generator')`        |
+| engagement | scroll_depth      | auto-tracked by usePageTelemetry                    |
+| engagement | time_on_page      | auto-tracked by usePageTelemetry                    |
+| error      | uncaught          | auto-tracked via window.onerror                     |
+| error      | unhandled_promise | auto-tracked                                        |
+| error      | component_error   | auto-tracked via ErrorBoundary                      |
 
 ## Web Vitals Thresholds
 
-| Metric | Good | Needs Improvement | Poor |
-|--------|------|-------------------|------|
-| LCP | ≤ 2.5s | ≤ 4.0s | > 4.0s |
-| FID | ≤ 100ms | ≤ 300ms | > 300ms |
-| CLS | ≤ 0.1 | ≤ 0.25 | > 0.25 |
-| INP | ≤ 200ms | ≤ 500ms | > 500ms |
-| TTFB | ≤ 800ms | ≤ 1800ms | > 1800ms |
+| Metric | Good    | Needs Improvement | Poor     |
+| ------ | ------- | ----------------- | -------- |
+| LCP    | ≤ 2.5s  | ≤ 4.0s            | > 4.0s   |
+| FID    | ≤ 100ms | ≤ 300ms           | > 300ms  |
+| CLS    | ≤ 0.1   | ≤ 0.25            | > 0.25   |
+| INP    | ≤ 200ms | ≤ 500ms           | > 500ms  |
+| TTFB   | ≤ 800ms | ≤ 1800ms          | > 1800ms |
 
 ## Adding Telemetry to New Features
 
@@ -67,7 +67,9 @@ import { useTelemetry } from '@/hooks/useTelemetry'
 function MyFeature() {
   const { trackEvent, trackFeature } = useTelemetry()
 
-  useEffect(() => { trackFeature('my_feature') }, [])
+  useEffect(() => {
+    trackFeature('my_feature')
+  }, [])
 
   const handleAction = () => {
     trackEvent('my_feature', 'action_name', 'label')

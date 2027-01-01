@@ -906,6 +906,7 @@ export default function HomePage() {
           <div className="mb-12 overflow-hidden rounded-2xl border border-surface">
             <MiniCarousel
               photos={communityPhotos}
+              label="Community photos"
               aspectRatio="3/1"
               showArrows={true}
               interval={5000}
@@ -1115,6 +1116,7 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-xl border border-surface">
               <MiniCarousel
                 photos={innovationSummitPhotos}
+                label="Innovation Summit photos"
                 aspectRatio="2/1"
                 interval={4000}
               />
@@ -1122,6 +1124,7 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-xl border border-surface">
               <MiniCarousel
                 photos={careerMentorshipPhotos}
+                label="Career and mentorship photos"
                 aspectRatio="2/1"
                 interval={4500}
               />
@@ -1312,8 +1315,8 @@ export default function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.06] via-transparent to-violet-500/[0.04]" />
             <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
             <div className="absolute bottom-0 left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-            <div className="absolute -right-20 -top-20 size-60 rounded-full bg-primary/[0.04] blur-3xl will-change-transform motion-safe:animate-[hero-orb_12s_ease-in-out_infinite]" />
-            <div className="absolute -bottom-20 -left-20 size-60 rounded-full bg-violet-500/[0.04] blur-3xl will-change-transform motion-safe:animate-[hero-orb_14s_ease-in-out_2s_infinite]" />
+            <div className="pointer-events-none absolute -right-20 -top-20 size-60 rounded-full bg-primary/[0.04] blur-3xl will-change-transform motion-safe:animate-[hero-orb_12s_ease-in-out_infinite]" />
+            <div className="pointer-events-none absolute -bottom-20 -left-20 size-60 rounded-full bg-violet-500/[0.04] blur-3xl will-change-transform motion-safe:animate-[hero-orb_14s_ease-in-out_2s_infinite]" />
           </div>
           <div className="relative">
             <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-2xl border border-primary/20 bg-primary/[0.08]">

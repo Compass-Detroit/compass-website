@@ -142,6 +142,13 @@
 .hero-orb-3 {
   will-change: transform;
 }
+/* Decorative: the orbs paint above the hero content, so they must never
+   take taps meant for the buttons under them */
+.hero-orb-1,
+.hero-orb-2,
+.hero-orb-3 {
+  pointer-events: none;
+}
 /* Grid pattern overlay for hero sections */
 .hero-grid-pattern {
   background-image: linear-gradient(
