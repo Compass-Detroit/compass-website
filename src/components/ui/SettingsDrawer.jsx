@@ -13,12 +13,15 @@ export default function SettingsDrawer() {
   const drawerRef = useRef(null)
   const triggerRef = useRef(null)
   const closeRef = useRef(null)
+  const wasOpen = useRef(false)
 
   // Focus the drawer on open; hand focus back to the trigger on close
   useEffect(() => {
     if (isOpen) closeRef.current?.focus()
-    else if (document.activeElement === document.body)
+    // Only after a close: on page load this would skip past the skip link
+    else if (wasOpen.current && document.activeElement === document.body)
       triggerRef.current?.focus()
+    wasOpen.current = isOpen
   }, [isOpen])
 
   // Lock body scroll when drawer is open
