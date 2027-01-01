@@ -3,11 +3,14 @@ import PropTypes from 'prop-types'
 import { FaChevronLeft, FaChevronRight, FaXmark } from 'react-icons/fa6'
 
 // Lead photo is a 2x2 tile; the last one goes wide so the final row closes.
+// It keeps its own aspect ratio: alone in a row, auto would collapse to 0px.
 const cellClass = (i, count) =>
   i === 0
     ? 'col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto'
     : i === count - 1 && count % 2 === 0
-      ? 'col-span-2 aspect-[8/3] md:aspect-auto'
+      ? `col-span-2 aspect-[8/3] ${
+          count % 4 === 2 ? 'md:col-span-4 md:aspect-[3/1]' : ''
+        }`
       : 'aspect-[4/3]'
 
 /**

@@ -795,7 +795,7 @@ export default function SpeakerProfilePage() {
       </section>
 
       <div className={`mx-auto max-w-[1200px] px-6 py-16 ${styles.content}`}>
-        <div className="grid gap-16 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-3">
           {/* Main Content Column */}
           <div className="space-y-16 lg:col-span-2">
             {/* 2. Featured talk */}
