@@ -26,6 +26,7 @@ Default: **full**. Switch: `/cove lite|full`.
 ## Rules
 
 Drop:
+
 - `let` when type inferred or obvious
 - unnecessary `mut`
 - redundant closures: `|x| x` → `.identity()`
@@ -33,6 +34,7 @@ Drop:
 - `-> ()` when obvious
 
 Use:
+
 - idiomatic short forms
 
 Pattern: `[what] [how].`
@@ -40,6 +42,7 @@ Pattern: `[what] [how].`
 ## Rust
 
 Drop:
+
 - struct names in struct init when Type already known
 - braces around single-line arms
 - unnecessary `self` in impl blocks
@@ -48,6 +51,7 @@ Drop:
 - `Mutex<T>` when single-threaded: use `Rc<RefCell<T>>`
 
 Use:
+
 - turbofish: `Vec::with_capacity::<T>(n)`
 - iter chains: `.filter().map().collect()`
 - let chains: `if let Some(x) = foo() && x > 0`
@@ -62,6 +66,7 @@ Use:
 - `select!` for race conditions
 
 ❌ verbose:
+
 ```rust
 let mut result = Vec::new();
 for item in items.iter() {
@@ -72,20 +77,22 @@ for item in items.iter() {
 ```
 
 ✅ full:
+
 ```rust
 let result: Vec<_> = items.iter().filter_map(|i| i.get_value()).collect();
 ```
 
 ## Levels
 
-| Level | What change |
-|-------|------------|
-| **lite** | Remove mut, braces, verbose error handling. Keep readability |
+| Level    | What change                                                   |
+| -------- | ------------------------------------------------------------- |
+| **lite** | Remove mut, braces, verbose error handling. Keep readability  |
 | **full** | One-liners, chains, turbofish, let chains. Professional terse |
 
 ## Examples
 
 ❌ verbose:
+
 ```rust
 fn process_items(items: &[Item]) -> Result<Vec<ProcessedItem>, ProcessingError> {
     let mut results = Vec::new();
@@ -98,6 +105,7 @@ fn process_items(items: &[Item]) -> Result<Vec<ProcessedItem>, ProcessingError> 
 ```
 
 ✅ full:
+
 ```rust
 fn process_items(items: &[Item]) -> Result<Vec<ProcessedItem>, ProcessingError> {
     items.iter().map(|i| i.process()).collect()
@@ -107,6 +115,7 @@ fn process_items(items: &[Item]) -> Result<Vec<ProcessedItem>, ProcessingError> 
 ## Python
 
 Drop:
+
 - `self` in method bodies (already in class)
 - `return` when last expression
 - `None` checks: `if x is None` → `if not x` (only when x not falsy primitive)
@@ -115,6 +124,7 @@ Drop:
 - `== True` / `== False`
 
 Use:
+
 - list/dict/set comprehensions: `[f(x) for x in items if x]`
 - walrus operator: `[y for x in data if (y := f(x))]`
 - ternary: `y = x if cond else z`
@@ -124,6 +134,7 @@ Use:
 - match-case (Python 3.10+)
 
 ❌ verbose:
+
 ```python
 def process_items(items):
     results = []
@@ -136,6 +147,7 @@ def process_items(items):
 ```
 
 ✅ full:
+
 ```python
 def process_items(items):
     return [i.get_value() for i in items if i and i.get_value() > 0]
@@ -144,6 +156,7 @@ def process_items(items):
 ## C++
 
 Drop:
+
 - `this->` (already in class)
 - `return` when last expression
 - `std::` when `using namespace std;` or type obvious
@@ -153,6 +166,7 @@ Drop:
 - redundant `{ }` around single statements
 
 Use:
+
 - `auto` for type inference
 - range-based for: `for (auto& x : items)`
 - lambdas: `[&](auto x) { return f(x); }`
@@ -165,6 +179,7 @@ Use:
 - trailing return type: `auto f() -> int`
 
 ❌ verbose:
+
 ```cpp
 std::vector<int> process_items(const std::vector<Item>& items) {
     std::vector<int> results;
@@ -181,6 +196,7 @@ std::vector<int> process_items(const std::vector<Item>& items) {
 ```
 
 ✅ full:
+
 ```cpp
 auto process_items(const std::vector<Item>& items) -> std::vector<int> {
     std::vector<int> results;
@@ -194,6 +210,7 @@ auto process_items(const std::vector<Item>& items) -> std::vector<int> {
 ## HTML/CSS
 
 Drop:
+
 - unnecessary `class=""` / `id=""` when obvious
 - closing tags for void elements: `<br>` not `<br/>`
 - `type="text/javascript"` in script tags
@@ -201,6 +218,7 @@ Drop:
 - redundant `div` wrappers
 
 Use:
+
 - semantic HTML: `<main>`, `<nav>`, `<article>`, `<section>`
 - CSS custom properties for theming
 - shorthand properties: `margin: 10px 5px` over `margin-top: 10px; margin-right: 5px; ...`
@@ -209,6 +227,7 @@ Use:
 - `gap` for spacing in flex/grid
 
 ❌ verbose:
+
 ```html
 <div class="container">
   <div class="row">
@@ -227,6 +246,7 @@ Use:
 ```
 
 ✅ cove:
+
 ```html
 <section class="card">
   <h3>Title</h3>
@@ -235,6 +255,7 @@ Use:
 ```
 
 ❌ verbose:
+
 ```css
 .element {
   margin-top: 10px;
@@ -249,6 +270,7 @@ Use:
 ```
 
 ✅ cove:
+
 ```css
 .element {
   margin: 10px 0;
@@ -259,6 +281,7 @@ Use:
 ## Java
 
 Drop:
+
 - `this.field` (already in class)
 - `return` when last expression
 - redundant `()` around lambdas: `x -> { return x; }` → `x -> x`
@@ -269,6 +292,7 @@ Drop:
 - redundant braces around single statements
 
 Use:
+
 - `var` for type inference (Java 10+)
 - enhanced for: `for (Item item : items)`
 - lambdas: `(x, y) -> x + y`
@@ -281,6 +305,7 @@ Use:
 - `String.join()` over manual concatenation
 
 ❌ verbose:
+
 ```java
 public List<Integer> processItems(List<Item> items) {
     List<Integer> results = new ArrayList<Integer>();
@@ -297,6 +322,7 @@ public List<Integer> processItems(List<Item> items) {
 ```
 
 ✅ full:
+
 ```java
 List<Integer> processItems(List<Item> items) {
     var results = new ArrayList<Integer>();
@@ -314,6 +340,7 @@ List<Integer> processItems(List<Item> items) {
 Short output. All logic, no ceremony.
 
 Drop:
+
 - `System.out.println("value = " + x)` → `println!("{x}")` / `print("{x}")` / `console.log(x)`
 - `console.log("debug", x, y)` → `console.log({x, y})` or `dbg!(x)`
 - verbose format strings when interpolation works
@@ -322,6 +349,7 @@ Drop:
 - unnecessary `str()` / `to_string()` in f-strings
 
 Use:
+
 - template literals / f-strings / format
 - structured logging: `console.log({user, action, count})`
 - `dbg!()` in Rust
@@ -331,24 +359,28 @@ Use:
 - terse timestamps: `HH:MM:SS`
 
 ❌ verbose:
+
 ```js
-console.log("Processing item:", item.name, "with value:", item.value);
-console.log("Result count:", results.length);
+console.log('Processing item:', item.name, 'with value:', item.value)
+console.log('Result count:', results.length)
 ```
 
 ✅ full:
+
 ```js
-console.log({item: item.name, value: item.value});
-console.log({count: results.length});
+console.log({ item: item.name, value: item.value })
+console.log({ count: results.length })
 ```
 
 ❌ verbose:
+
 ```python
 print("The result is:", str(result))
 print(f"Processing item {item.name} with value {item.value}")
 ```
 
 ✅ full:
+
 ```python
 print(f"{result}")
 print(f"{item.name}: {item.value}")
@@ -357,6 +389,7 @@ print(f"{item.name}: {item.value}")
 ### Shell (bash/zsh)
 
 Drop:
+
 - `$(...)` when backticks work: `` `command` `` → `$(command)`
 - `echo "$VAR"` → `echo $VAR` (unless needed)
 - `then`/`fi` when single-line `&&`/`||` works
@@ -366,6 +399,7 @@ Drop:
 - verbose `if [ $x -eq 0 ]; then ... fi`
 
 Use:
+
 - `$()` for command substitution
 - `[[ ]]` over `[ ]` (bash)
 - `&&` / `||` for simple conditionals
@@ -377,6 +411,7 @@ Use:
 - `_` for unused: `cmd _ arg2`
 
 ❌ verbose:
+
 ```bash
 #!/bin/bash
 function process_files() {
@@ -391,6 +426,7 @@ function process_files() {
 ```
 
 ✅ full:
+
 ```bash
 process_files() {
     for f in *.txt; do
@@ -402,6 +438,7 @@ process_files() {
 ## JavaScript
 
 Drop:
+
 - `function` keyword when arrow functions cleaner
 - `return` when last expression
 - redundant `=== true` / `=== false`
@@ -409,6 +446,7 @@ Drop:
 - verbose `if (x !== null && x !== undefined)` → `if (x != null)`
 
 Use:
+
 - arrow functions: `x => x * 2`
 - destructuring: `const { name, age } = user`
 - spread/rest: `...args`, `{ ...obj }`
@@ -421,50 +459,55 @@ Use:
 - `const` by default, `let` only when reassign
 
 ❌ verbose:
+
 ```js
 function processItems(items) {
-    var results = new Array();
-    for (var i = 0; i < items.length; i++) {
-        var item = items[i];
-        if (item !== null && item !== undefined) {
-            var value = item.value;
-            if (value > 0) {
-                results.push(value);
-            }
-        }
+  var results = new Array()
+  for (var i = 0; i < items.length; i++) {
+    var item = items[i]
+    if (item !== null && item !== undefined) {
+      var value = item.value
+      if (value > 0) {
+        results.push(value)
+      }
     }
-    return results;
+  }
+  return results
 }
 ```
 
 ✅ cove:
+
 ```js
-const processItems = items =>
-    items?.filter(i => i?.value > 0).map(i => i.value) ?? []
+const processItems = (items) =>
+  items?.filter((i) => i?.value > 0).map((i) => i.value) ?? []
 ```
 
 ❌ verbose:
+
 ```js
 const getFullName = (user) => {
-    if (user.firstName !== null && user.firstName !== undefined) {
-        return user.firstName + ' ' + user.lastName;
-    } else {
-        return 'Unknown';
-    }
+  if (user.firstName !== null && user.firstName !== undefined) {
+    return user.firstName + ' ' + user.lastName
+  } else {
+    return 'Unknown'
+  }
 }
 ```
 
 ✅ cove:
+
 ```js
 const getFullName = ({ firstName, lastName }) =>
-    firstName ? `${firstName} ${lastName}` : 'Unknown'
+  firstName ? `${firstName} ${lastName}` : 'Unknown'
 ```
 
-## Contextual Formatting 
+## Contextual Formatting
 
 Auto-applies in most contextual technical situations.
 
 Examples:
+
 - bug / error / crash / fail → drill why
 - "why" questions → drill why
 - debug / root cause / stack trace → drill why
@@ -485,7 +528,7 @@ why: users got charged twice
 answer: no timeout protection
 ```
 
-### Improvement Ideas 
+### Improvement Ideas
 
 After every 5 whys, generate improvements:
 
@@ -507,22 +550,25 @@ Prioritize by time vs impact.
 - **defer**: >1hr, low impact → backlog
 - **never**: >1hr, no impact → skip
 
-## PR / Body Text 
+## PR / Body Text
 
 Auto-applies when writing about code changes.
 
 Examples:
+
 - PR description / review → bullet-only
 - pull request / commit message → bullet-only
 
 Bullet-only. No essays. 2-5 bullets max.
 
 ❌ verbose:
+
 ```
 I have implemented a new feature that allows users to search for products by their name. This is a very useful feature that was requested by the customer. It uses a database index to make the search fast. Please review.
 ```
 
 ✅ cove:
+
 ```
 feat: add product search by name
 - uses db index for performance
@@ -530,17 +576,19 @@ feat: add product search by name
 [TITE-123]
 ```
 
-## Tests 
+## Tests
 
 Auto-applies when writing about or showing tests.
 
 Examples:
+
 - test / assertion / spec → minimal assertions
 - test code shown → one concept per test
 
 Minimal assertions. One concept per test.
 
 ❌ verbose:
+
 ```python
 def test_when_user_clicks_search_button_and_database_contains_matching_products_then_display_results_in_ui():
     db = setup_test_database()
@@ -553,6 +601,7 @@ def test_when_user_clicks_search_button_and_database_contains_matching_products_
 ```
 
 ✅ cove:
+
 ```python
 def test_search_returns_matching_products():
     db.insert(Product(name="Widget A", price=100))
@@ -564,6 +613,7 @@ def test_search_returns_matching_products():
 ### Vitest Patterns
 
 ❌ verbose:
+
 ```javascript
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
@@ -585,6 +635,7 @@ describe('MyComponent', () => {
 ```
 
 ✅ cove:
+
 ```javascript
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -604,11 +655,14 @@ describe('MyComponent', () => {
 ### Playwright Patterns
 
 ❌ verbose:
+
 ```javascript
 import { test, expect } from '@playwright/test'
 
 test.describe('Navigation', () => {
-  test('should navigate to the about page when clicking the about link', async ({ page }) => {
+  test('should navigate to the about page when clicking the about link', async ({
+    page,
+  }) => {
     await page.goto('http://localhost:4173/')
     await page.waitForLoadState('networkidle')
     const aboutLink = await page.getByRole('link', { name: 'About' })
@@ -621,6 +675,7 @@ test.describe('Navigation', () => {
 ```
 
 ✅ cove:
+
 ```javascript
 import { test, expect } from '@playwright/test'
 
@@ -634,6 +689,7 @@ test('navigates to about', async ({ page }) => {
 ### Telemetry Patterns
 
 ❌ verbose:
+
 ```javascript
 import { trackEvent, trackFeatureUsage } from '@/utils/telemetry'
 
@@ -646,6 +702,7 @@ function handleThemeToggle() {
 ```
 
 ✅ cove:
+
 ```javascript
 import { trackEvent } from '@/utils/telemetry'
 
@@ -656,22 +713,25 @@ const handleThemeToggle = () => {
 }
 ```
 
-## Error Messages 
+## Error Messages
 
 Auto-applies when showing or describing errors.
 
 Examples:
+
 - stack trace / error output → short, actionable
 - exception / panic / failed → short, actionable
 
 Short. Actionable. No stack trace novels.
 
 ❌ verbose:
+
 ```
 We apologize for the inconvenience. An unexpected error occurred while attempting to save your document. This may have been caused by a temporary network issue or a problem with the storage subsystem. Please try saving again, and if the problem persists, contact support with error code 0x80070005.
 ```
 
 ✅ cove:
+
 ```
 Save failed: disk full. Free 500MB to continue. [ERR_DISK_FULL]
 ```
@@ -681,6 +741,7 @@ Save failed: disk full. Free 500MB to continue. [ERR_DISK_FULL]
 Examples over explanation. Compressed.
 
 Drop:
+
 - "This command does..." → just show usage
 - paragraphs of description
 - "Usage:" label (obvious from structure)
@@ -688,6 +749,7 @@ Drop:
 - "Run X to get started" when X is `x --help`
 
 Use:
+
 - `x -h` / `x --help` / `x help`
 - one-liner: `x [subcommand] <arg> [-f flag]`
 - common flags first: `-h`, `-v`, `-f`
@@ -695,6 +757,7 @@ Use:
 - `--version` support
 
 ❌ verbose:
+
 ```
 Usage: myapp [command]
 
@@ -713,11 +776,12 @@ For more information, visit https://docs.example.com
 ```
 
 ✅ full:
+
 ```
 x build|test|deploy [-h] [-v]
 
 build     compile sources
-test      run suite  
+test      run suite
 deploy    push to prod
 
 -h  help -v  verbose
@@ -728,6 +792,7 @@ deploy    push to prod
 Terse install/usage. No marketing.
 
 Drop:
+
 - badges (unless CI status)
 - "Modern", "Fast", "Production-ready" (show, don't say)
 - big logos / banners
@@ -736,6 +801,7 @@ Drop:
 - screenshots (maintain them? no)
 
 Use:
+
 - 3 sections: Install, Usage, API
 - code blocks for commands
 - badge only for CI/publish status
@@ -743,8 +809,9 @@ Use:
 - "See full docs at..." link
 
 ❌ verbose:
+
 ```
-# 🚀 SuperApp 
+# 🚀 SuperApp
 
 [![Build](https://img.shields.io/badge/build-passing-green)]()
 
@@ -769,6 +836,7 @@ as a global dependency...
 ```
 
 ✅ full:
+
 ```
 # SuperApp
 
@@ -778,11 +846,11 @@ Build and deploy microservices.
 `npm i -g superapp`
 
 ## Usage
-`superapp build`  compile  
+`superapp build`  compile
 `superapp deploy` push to prod
 
 ## API
-`new App(opts)` create app  
+`new App(opts)` create app
 `app.listen(port)` start server
 
 docs: https://docs.example.com
@@ -793,6 +861,7 @@ docs: https://docs.example.com
 Cross-cutting code practices for supported languages.
 
 Drop:
+
 - null checks when Option/Optional/Nullable type system handles it
 - explicit `new` / `new()` when `.create()` or type inference works
 - getters that just return field: use field directly
@@ -802,6 +871,7 @@ Drop:
 - premature optimization comments
 
 Use:
+
 - `?.` / optional chaining over nested null checks
 - Result/Option/Either over exceptions for expected failures
 - early returns over deep nesting
@@ -813,6 +883,7 @@ Use:
 - structured concurrency: don't leak tasks/timers
 
 Naming:
+
 - `is_` / `has_` / `can_` for booleans
 - verbs for functions: `compute_`, `fetch_`, `apply_`
 - nouns for types: `User`, `Config`, `Event`
@@ -820,12 +891,14 @@ Naming:
 - `handle_` prefix for event/callback handlers
 
 Async:
+
 - parallel `await` when ops independent (Rust: `join!(a, b)`)
 - `join!` over sequential `await` when results independent
 - cancellation: `AbortController`/`CancellationToken` (JS/.NET), `CancellationToken` (Rust)
 - avoid blocking in async code
 
 Security:
+
 - validate at trust boundaries
 - sanitize inputs to prevent injection
 - never log secrets / keys / tokens
@@ -833,11 +906,13 @@ Security:
 - prefer allowlist over denylist
 
 Performance:
+
 - clone only when necessary (use `&` / borrowing)
 - iterators over index loops when index not needed
 - short-circuit: `&&` / `||` over `if` chains
 
 Null/Optional:
+
 - `??` / `unwrap_or` / `get_or_insert_with` over `if let Some`
 - `.map().unwrap_or()` chains over nested if-lets
 

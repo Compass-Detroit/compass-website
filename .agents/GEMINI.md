@@ -23,14 +23,14 @@ COMPASS Detroit is a 501(c)(3) nonprofit tech community building pathways in the
 
 ## Design Tokens
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| primary | #efb403 | Main brand gold |
-| charcoal | Tailwind gray-900 | Dark backgrounds |
-| pumpkin | #FFA706 | Accent orange |
-| burnt | #EE7D33 | Secondary orange |
-| lime | #00C605 | Success, Detroit marker |
-| indigo | #6366f1 | Links, interactive |
+| Token    | Value             | Usage                   |
+| -------- | ----------------- | ----------------------- |
+| primary  | #efb403           | Main brand gold         |
+| charcoal | Tailwind gray-900 | Dark backgrounds        |
+| pumpkin  | #FFA706           | Accent orange           |
+| burnt    | #EE7D33           | Secondary orange        |
+| lime     | #00C605           | Success, Detroit marker |
+| indigo   | #6366f1           | Links, interactive      |
 
 ## Fonts
 
@@ -43,6 +43,7 @@ COMPASS Detroit is a 501(c)(3) nonprofit tech community building pathways in the
 ## Dark Mode
 
 Uses CSS custom properties toggled by ThemeProvider:
+
 - `--surface`, `--surface-card`, `--border`
 - `--text-primary`, `--text-secondary`, `--text-muted`
 
@@ -107,11 +108,13 @@ Always test both light and dark modes.
 ## Agentic Workflow
 
 This project uses three core agent skills:
+
 - **caveman**: Ultra-compressed communication (65% token reduction)
 - **cavecrew**: Coordinated multi-agent delegation (investigator → builder → reviewer)
 - **cove**: Idiomatic, boilerplate-free code generation
 
 Additional project skills:
+
 - **scraper**: Speaker data collection and enrichment
 - **platformbuilder**: Community platform development patterns
 - **modern-web-guidance**: Search tool for modern web standards and best practices

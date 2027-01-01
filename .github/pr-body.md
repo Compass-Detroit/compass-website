@@ -7,6 +7,7 @@ Adds a complete 3-layer testing pyramid and a privacy-first custom telemetry sys
 ### Changes
 
 #### Testing
+
 - **Vitest** (unit/integration): 13 test suites, 74 tests — all passing ✅
   - Components: ThemeProvider, CTAButton, ProfileCard, GenericCard, SiteNavbar, SiteFooter
   - Utilities: speakerRegistry, eventData
@@ -17,6 +18,7 @@ Adds a complete 3-layer testing pyramid and a privacy-first custom telemetry sys
 - `vitest.config.js`, `playwright.config.js`, `selenium.config.js`
 
 #### Custom Telemetry
+
 - `src/utils/telemetry.js` — Core engine: Web Vitals (LCP, CLS, FID, INP, TTFB), event tracking, error monitoring
 - `src/components/TelemetryProvider.jsx` — React context + ErrorBoundary
 - `src/hooks/useTelemetry.js` — Hooks: usePageTelemetry, useWebVitals
@@ -25,22 +27,27 @@ Adds a complete 3-layer testing pyramid and a privacy-first custom telemetry sys
 - **Privacy-first**: No PII, no cookies, in-memory session ID, sendBeacon flush
 
 #### CI/CD
+
 - Added `unit-tests` job (Vitest + coverage upload)
 - Added `e2e-tests` job (Playwright on Chromium + report upload)
 
 #### Agent Skills
+
 - Updated `caveman`, `cavecrew`, `cove` with testing/telemetry patterns
 - Created `testing/SKILL.md` and `telemetry/SKILL.md`
 
 ### Screenshots
 
 #### All 74 Unit Tests Passing
+
 ![Test Results](https://raw.githubusercontent.com/Compass-Detroit/compass-website/feat/testing-telemetry-infrastructure/.github/pr-assets/test-results.jpg)
 
 #### Analytics Dashboard (`/tools/analytics`)
+
 ![Analytics Dashboard](https://raw.githubusercontent.com/Compass-Detroit/compass-website/feat/testing-telemetry-infrastructure/.github/pr-assets/analytics-dashboard.jpg)
 
 #### Web Vitals Overlay (Dev Mode, Ctrl+Shift+V)
+
 ![Web Vitals Overlay](https://raw.githubusercontent.com/Compass-Detroit/compass-website/feat/testing-telemetry-infrastructure/.github/pr-assets/web-vitals-overlay.jpg)
 
 ### New Scripts
@@ -66,6 +73,7 @@ npm run test:all          # Unit + E2E combined
 ### Privacy Notes
 
 The telemetry system collects **zero PII**:
+
 - Session ID: `crypto.randomUUID()` — in-memory only, no cookies
 - No names, emails, or IP tracking
 - Stack traces trimmed to 3 lines
