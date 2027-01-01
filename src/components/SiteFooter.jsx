@@ -175,7 +175,8 @@ export default function SiteFooter() {
             &ldquo;We may not have all the answers, but we&apos;re committed to
             discovering them together.&rdquo;
           </p>
-          <div className="flex flex-col items-center justify-between gap-2 sm:flex-row">
+          {/* Right padding keeps these links clear of the back-to-top button */}
+          <div className="flex flex-col items-center justify-between gap-2 sm:flex-row sm:pr-14 2xl:pr-0">
             <span className={`${styles.copyright} text-xs`}>
               © {new Date().getFullYear()} COMPASS — Collective of Minority
               Professionals and STEAM Societies. All rights reserved.

@@ -651,9 +651,9 @@ export default function NewsletterStudioPage() {
 
   return (
     <PageLayout>
-      <div className="flex h-[calc(100vh-64px)] bg-gray-100 dark:bg-gray-900 overflow-hidden text-gray-900 dark:text-gray-100">
+      <div className="mt-16 flex h-[calc(100vh-64px)] sm:mt-24 sm:h-[calc(100vh-96px)] bg-gray-100 dark:bg-gray-900 overflow-x-auto overflow-y-hidden text-gray-900 dark:text-gray-100">
         {/* Left Sidebar - Palette */}
-        <div className="w-72 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col overflow-y-auto z-10">
+        <div className="w-72 shrink-0 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col overflow-y-auto z-10">
           <div className="p-4 border-b border-gray-200 dark:border-gray-700">
             <h2 className="font-bold text-lg">Newsletter Studio</h2>
             <p className="text-xs text-gray-500 mt-1">
@@ -702,7 +702,7 @@ export default function NewsletterStudioPage() {
         </div>
 
         {/* Center - Canvas */}
-        <div className="flex-1 flex flex-col overflow-hidden relative bg-gray-50 dark:bg-gray-900/50">
+        <div className="min-w-[30rem] flex-1 flex flex-col overflow-hidden relative bg-gray-50 dark:bg-gray-900/50">
           <div className="h-14 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-between px-4 z-10">
             <input
               type="text"
@@ -831,7 +831,7 @@ export default function NewsletterStudioPage() {
         </div>
 
         {/* Right Sidebar - Properties */}
-        <div className="w-80 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 flex flex-col overflow-y-auto z-10">
+        <div className="w-80 shrink-0 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 flex flex-col overflow-y-auto z-10">
           <div className="p-4 border-b border-gray-200 dark:border-gray-700">
             <h2 className="font-bold text-lg">Properties</h2>
           </div>
