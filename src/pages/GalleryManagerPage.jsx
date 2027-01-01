@@ -285,7 +285,11 @@ const GalleryManagerPage = () => {
                       </button>
                       <button
                         onClick={() => toggleFeatured(photo.id)}
-                        className={`transition-colors ${photo.featured ? 'text-primary' : 'text-white/70 hover:text-primary'}`}
+                        className={`transition-colors ${
+                          photo.featured
+                            ? 'text-primary'
+                            : 'text-white/70 hover:text-primary'
+                        }`}
                         title="Toggle Featured"
                       >
                         <FaStar className="text-xl" />

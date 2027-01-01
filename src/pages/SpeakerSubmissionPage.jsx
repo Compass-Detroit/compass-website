@@ -279,7 +279,11 @@ const SpeakerSubmissionPage = () => {
                             name="fullName"
                             value={formData.fullName}
                             onChange={handleChange}
-                            className={`w-full pl-10 rounded-xl border ${errors.fullName ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300 dark:border-gray-600'} bg-transparent px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white`}
+                            className={`w-full pl-10 rounded-xl border ${
+                              errors.fullName
+                                ? 'border-red-500 ring-1 ring-red-500'
+                                : 'border-gray-300 dark:border-gray-600'
+                            } bg-transparent px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white`}
                             placeholder="Jane Doe"
                           />
                         </div>
@@ -306,7 +310,11 @@ const SpeakerSubmissionPage = () => {
                             name="email"
                             value={formData.email}
                             onChange={handleChange}
-                            className={`w-full pl-10 rounded-xl border ${errors.email ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300 dark:border-gray-600'} bg-transparent px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white`}
+                            className={`w-full pl-10 rounded-xl border ${
+                              errors.email
+                                ? 'border-red-500 ring-1 ring-red-500'
+                                : 'border-gray-300 dark:border-gray-600'
+                            } bg-transparent px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white`}
                             placeholder="jane@example.com"
                           />
                         </div>
@@ -371,7 +379,11 @@ const SpeakerSubmissionPage = () => {
                           Bio
                         </label>
                         <span
-                          className={`text-xs ${formData.bio.length > 500 ? 'text-red-500' : 'text-gray-500'}`}
+                          className={`text-xs ${
+                            formData.bio.length > 500
+                              ? 'text-red-500'
+                              : 'text-gray-500'
+                          }`}
                         >
                           {formData.bio.length}/500
                         </span>
@@ -412,7 +424,11 @@ const SpeakerSubmissionPage = () => {
                           name="talkTitle"
                           value={formData.talkTitle}
                           onChange={handleChange}
-                          className={`w-full pl-10 rounded-xl border ${errors.talkTitle ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300 dark:border-gray-600'} bg-transparent px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white`}
+                          className={`w-full pl-10 rounded-xl border ${
+                            errors.talkTitle
+                              ? 'border-red-500 ring-1 ring-red-500'
+                              : 'border-gray-300 dark:border-gray-600'
+                          } bg-transparent px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white`}
                           placeholder="Catchy title for your talk"
                         />
                       </div>
@@ -432,7 +448,11 @@ const SpeakerSubmissionPage = () => {
                           Talk Abstract *
                         </label>
                         <span
-                          className={`text-xs ${formData.talkAbstract.length > 1000 ? 'text-red-500' : 'text-gray-500'}`}
+                          className={`text-xs ${
+                            formData.talkAbstract.length > 1000
+                              ? 'text-red-500'
+                              : 'text-gray-500'
+                          }`}
                         >
                           {formData.talkAbstract.length}/1000
                         </span>
@@ -444,7 +464,11 @@ const SpeakerSubmissionPage = () => {
                         onChange={handleChange}
                         rows="6"
                         maxLength="1000"
-                        className={`w-full rounded-xl border ${errors.talkAbstract ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300 dark:border-gray-600'} bg-transparent px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white resize-none`}
+                        className={`w-full rounded-xl border ${
+                          errors.talkAbstract
+                            ? 'border-red-500 ring-1 ring-red-500'
+                            : 'border-gray-300 dark:border-gray-600'
+                        } bg-transparent px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white resize-none`}
                         placeholder="What will attendees learn? What is the core message?"
                       />
                       {errors.talkAbstract && (
@@ -467,7 +491,11 @@ const SpeakerSubmissionPage = () => {
                           name="track"
                           value={formData.track}
                           onChange={handleChange}
-                          className={`w-full rounded-xl border ${errors.track ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300 dark:border-gray-600'} bg-white dark:bg-gray-800 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white appearance-none`}
+                          className={`w-full rounded-xl border ${
+                            errors.track
+                              ? 'border-red-500 ring-1 ring-red-500'
+                              : 'border-gray-300 dark:border-gray-600'
+                          } bg-white dark:bg-gray-800 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white appearance-none`}
                         >
                           <option value="">Select a track</option>
                           {tracks.map((t) => (
